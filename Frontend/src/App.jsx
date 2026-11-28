@@ -23,11 +23,13 @@ import AdminUsers from "./pages/admin/Users";
 import AdminServices from "./pages/admin/Services";
 import AdminProjects from "./pages/admin/Projects";
 import AdminReferences from "./pages/admin/References";
-
+import VisitorTracker from "./components/VisitorTracker"; 
 import {PortfolioProvider} from "./data/PortfolioData";
 function PublicLayout() {
   return (
     <div className="min-h-screen bg-[#f7f4f0] text-[#292624] flex flex-col">
+    
+     <VisitorTracker />
       <Navbar />
 
       <main className="flex-1">

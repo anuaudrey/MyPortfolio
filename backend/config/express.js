@@ -10,6 +10,7 @@ var referencesRouter = require('../app/routers/references');
 var servicesRouter = require('../app/routers/services');
 var usersRouter = require('../app/routers/users');
 var profileRouter = require('../app/routers/profile');
+var analyticsRouter = require('../app/routers/analytics');
 // Config Express
 const app = express();
 app.use(cors());
@@ -24,7 +25,7 @@ app.use('/api/references', referencesRouter);
 app.use('/api/services', servicesRouter);
 app.use('/api/users', usersRouter);
 app.use('/api/profile', profileRouter);
-
+app.use('/api/analytics', analyticsRouter);
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

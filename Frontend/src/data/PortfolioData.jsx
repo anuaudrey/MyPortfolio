@@ -191,21 +191,8 @@
 // };
 
 // export default portfolioData;
-
-
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  useCallback
-} from "react";
-
+import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { adminApi } from "../services/adminApi";
-
-// ==========================================
-// STATIC PORTFOLIO DATA
-// ==========================================
 
 const navigation = [
   { label: "Home", path: "/" },
@@ -217,7 +204,6 @@ const navigation = [
   { label: "Admin Dashboard", path: "/admin" }
 ];
 
-// Empty profile structure
 export const emptyProfile = {
   name: "",
   title: "",
@@ -233,266 +219,153 @@ export const emptyProfile = {
   resumeFileName: ""
 };
 
-// ==========================================
-// CREATE CONTEXT
-// ==========================================
+export const emptyAnalytics = {
+  period: 7,
+  totalVisits: 0,
+  totalViews: 0,
+  uniqueVisitors: 0,
+  dailyAverage: 0,
+  daily: [],
+  popularPages: []
+};
 
 const PortfolioContext = createContext(null);
 
-// ==========================================
-// PORTFOLIO PROVIDER
-// ==========================================
-
 export function PortfolioProvider({ children }) {
-
-  // ----------------------------------------
-  // 1. DATA STATES
-  // ----------------------------------------
 
   const [profile, setProfile] = useState(emptyProfile);
   const [projects, setProjects] = useState([]);
   const [services, setServices] = useState([]);
   const [references, setReferences] = useState([]);
   const [users, setUsers] = useState([]);
+  const [analytics, setAnalytics] = useState(emptyAnalytics);
+  const [analyticsPeriod, setAnalyticsPeriod] = useState("7");
 
-  // ----------------------------------------
-  // 2. LOADING STATES
-  // ----------------------------------------
+  const analyticsRequest = useRef(null);
 
   const [loading, setLoading] = useState({
     profile: true,
     projects: true,
     services: true,
     references: true,
-    users: false
+    users: false,
+    analytics: false
   });
-
-  // ----------------------------------------
-  // 3. ERROR STATES
-  // ----------------------------------------
 
   const [errors, setErrors] = useState({
     profile: "",
     projects: "",
     services: "",
     references: "",
-    users: ""
+    users: "",
+    analytics: ""
   });
 
-  // ----------------------------------------
-  // 4. UPDATE RESOURCE STATE
-  // ----------------------------------------
+  const updateResourceState = useCallback((resource, data) => {
+    switch (resource) {
+      case "profile":
+        setProfile({ ...emptyProfile, ...data });
+        break;
 
-  const updateResourceState = useCallback(
-    (resource, data) => {
+      case "projects":
+        setProjects(data);
+        break;
 
-      switch (resource) {
+      case "services":
+        setServices(data);
+        break;
 
-        case "profile":
-          setProfile({
-            ...emptyProfile,
-            ...data
-          });
-          break;
+      case "references":
+        setReferences(data);
+        break;
 
-        case "projects":
-          setProjects(data);
-          break;
+      case "users":
+        setUsers(data);
+        break;
 
-        case "services":
-          setServices(data);
-          break;
+      default:
+        throw new Error(`Unknown resource: ${resource}`);
+    }
+  }, []);
 
-        case "references":
-          setReferences(data);
-          break;
+  const fetchResource = useCallback(async (resource) => {
+    setLoading(previous => ({ ...previous, [resource]: true }));
+    setErrors(previous => ({ ...previous, [resource]: "" }));
 
-        case "users":
-          setUsers(data);
-          break;
+    try {
+      const data = resource === "profile" ? await adminApi.getProfile() : await adminApi.getAll(resource);
 
-        default:
-          throw new Error(
-            `Unknown resource: ${resource}`
-          );
-      }
-    },
-    []
-  );
-
-  // ----------------------------------------
-  // 5. FETCH DATA FROM BACKEND
-  // ----------------------------------------
-
-  const fetchResource = useCallback(
-    async (resource) => {
-
-      setLoading(previous => ({
-        ...previous,
-        [resource]: true
-      }));
-
-      setErrors(previous => ({
-        ...previous,
-        [resource]: ""
-      }));
-
-      try {
-
-        const data = resource === "profile"
-          ? await adminApi.getProfile()
-          : await adminApi.getAll(resource);
-
-        // Validate the returned data
-        if (resource === "profile") {
-
-          if (!data || typeof data !== "object" ||
-              Array.isArray(data)) {
-            throw new Error("Invalid profile data.");
-          }
-
-        } else if (!Array.isArray(data)) {
-
-          throw new Error(
-            `Invalid ${resource} data received.`
-          );
+      if (resource === "profile") {
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          throw new Error("Invalid profile data.");
         }
-
-        // Store backend data in React state
-        updateResourceState(resource, data);
-
-        return data;
-
-      } catch (error) {
-
-        // Allow creation if the profile does not exist
-        if (
-          resource === "profile" &&
-          error.status === 404
-        ) {
-          setProfile(emptyProfile);
-          return null;
-        }
-
-        setErrors(previous => ({
-          ...previous,
-          [resource]: error.message
-        }));
-
-        throw error;
-
-      } finally {
-
-        setLoading(previous => ({
-          ...previous,
-          [resource]: false
-        }));
+      } else if (!Array.isArray(data)) {
+        throw new Error(`Invalid ${resource} data received.`);
       }
-    },
-    [updateResourceState]
-  );
 
-  // ----------------------------------------
-  // 6. FETCH ALL PUBLIC PORTFOLIO DATA
-  // ----------------------------------------
+      updateResourceState(resource, data);
 
-  const fetchPortfolioData = useCallback(
-    async () => {
+      return data;
 
-      return Promise.allSettled([
-        fetchResource("profile"),
-        fetchResource("projects"),
-        fetchResource("services"),
-        fetchResource("references")
-      ]);
-    },
-    [fetchResource]
-  );
+    } catch (error) {
+      if (resource === "profile" && error.status === 404) {
+        setProfile(emptyProfile);
+        return null;
+      }
 
-  // Automatically retrieve public portfolio data
-  // when the application starts
+      setErrors(previous => ({ ...previous, [resource]: error.message }));
+
+      throw error;
+
+    } finally {
+      setLoading(previous => ({ ...previous, [resource]: false }));
+    }
+  }, [updateResourceState]);
+
+  const fetchPortfolioData = useCallback(async () => {
+    return Promise.allSettled([
+      fetchResource("profile"),
+      fetchResource("projects"),
+      fetchResource("services"),
+      fetchResource("references")
+    ]);
+  }, [fetchResource]);
+
   useEffect(() => {
-
     fetchPortfolioData();
-
   }, [fetchPortfolioData]);
 
-  // ----------------------------------------
-  // 7. GET A SINGLE RECORD
-  // ----------------------------------------
-
   async function getRecord(resource, id) {
-
     return await adminApi.getOne(resource, id);
   }
 
-  // ----------------------------------------
-  // 8. CREATE A RECORD
-  // ----------------------------------------
-
   async function addRecord(resource, data) {
+    const result = await adminApi.create(resource, data);
 
-    const result = await adminApi.create(
-      resource,
-      data
-    );
-
-    // Refresh shared state after saving
     await fetchResource(resource).catch(() => {});
 
     return result;
   }
-
-  // ----------------------------------------
-  // 9. UPDATE A RECORD
-  // ----------------------------------------
 
   async function updateRecord(resource, id, data) {
+    const result = await adminApi.update(resource, id, data);
 
-    const result = await adminApi.update(
-      resource,
-      id,
-      data
-    );
-
-    // Refresh shared state after updating
     await fetchResource(resource).catch(() => {});
 
     return result;
   }
-
-  // ----------------------------------------
-  // 10. DELETE A RECORD
-  // ----------------------------------------
 
   async function deleteRecord(resource, id) {
+    const result = await adminApi.remove(resource, id);
 
-    const result = await adminApi.remove(
-      resource,
-      id
-    );
-
-    // Refresh shared state after deleting
     await fetchResource(resource).catch(() => {});
 
     return result;
   }
 
-  // ----------------------------------------
-  // 11. CREATE OR UPDATE PROFILE
-  // ----------------------------------------
-
-  async function updateProfile(
-    data,
-    pictureFile = null,
-    resumeFile = null,
-    removePicture = false,
-    removeResume = false
-  ) {
-
+  async function updateProfile(data, pictureFile = null, resumeFile = null, removePicture = false, removeResume = false) {
     const formData = new FormData();
 
-    // Text fields accepted by the backend
     const profileFields = [
       "name",
       "title",
@@ -505,89 +378,129 @@ export function PortfolioProvider({ children }) {
       "githubUrl"
     ];
 
-    // Append text information
     profileFields.forEach(field => {
-
       if (data[field] !== undefined) {
-
-        formData.append(
-          field,
-          data[field] ?? ""
-        );
+        formData.append(field, data[field] ?? "");
       }
     });
 
-    // Upload or remove profile picture
     if (pictureFile) {
-
       formData.append("picture", pictureFile);
-
     } else if (removePicture) {
-
       formData.append("removePicture", "true");
     }
 
-    // Upload or remove resume
     if (resumeFile) {
-
       formData.append("resume", resumeFile);
-
     } else if (removeResume) {
-
       formData.append("removeResume", "true");
     }
 
-    // Save information in the backend
-    const updatedProfile =
-      await adminApi.updateProfile(formData);
+    const updatedProfile = await adminApi.updateProfile(formData);
 
-    // Update centralized React state
-    updateResourceState(
-      "profile",
-      updatedProfile
-    );
+    updateResourceState("profile", updatedProfile);
 
-    setErrors(previous => ({
-      ...previous,
-      profile: ""
-    }));
+    setErrors(previous => ({ ...previous, profile: "" }));
 
     return updatedProfile;
   }
 
-  // ----------------------------------------
-  // 12. SHARED DATA AND FUNCTIONS
-  // ----------------------------------------
+  const fetchAnalytics = useCallback(async (days = 7) => {
+    const period = Number(days);
+
+    if (![7, 30].includes(period)) {
+      throw new Error("Invalid analytics period.");
+    }
+
+    analyticsRequest.current?.abort();
+
+    const controller = new AbortController();
+
+    analyticsRequest.current = controller;
+
+    setLoading(previous => ({ ...previous, analytics: true }));
+    setErrors(previous => ({ ...previous, analytics: "" }));
+
+    try {
+      const data = await adminApi.getAnalytics(period, controller.signal);
+
+      if (
+        !data ||
+        !Array.isArray(data.daily) ||
+        !Array.isArray(data.popularPages) ||
+        Number(data.period) !== period
+      ) {
+        throw new Error("Invalid analytics data received.");
+      }
+
+      const statistics = [
+        data.totalVisits,
+        data.totalViews,
+        data.uniqueVisitors,
+        data.dailyAverage
+      ];
+
+      const validStatistics = statistics.every(value => typeof value === "number" && Number.isFinite(value) && value >= 0);
+
+      if (!validStatistics) {
+        throw new Error("Invalid analytics statistics received.");
+      }
+
+      if (controller.signal.aborted || analyticsRequest.current !== controller) {
+        return null;
+      }
+
+      setAnalytics(data);
+
+      return data;
+
+    } catch (error) {
+      if (controller.signal.aborted || analyticsRequest.current !== controller) {
+        return null;
+      }
+
+      setErrors(previous => ({ ...previous, analytics: error.message }));
+
+      throw error;
+
+    } finally {
+      if (analyticsRequest.current === controller) {
+        analyticsRequest.current = null;
+
+        setLoading(previous => ({ ...previous, analytics: false }));
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      const controller = analyticsRequest.current;
+      analyticsRequest.current = null;
+      controller?.abort();
+    };
+  }, []);
 
   const value = {
-
-    // Static information
     navigation,
-
-    // Backend data
     profile,
     personal: profile,
     projects,
     services,
     references,
     users,
-
-    // Loading and errors
+    analytics,
+    analyticsPeriod,
+    setAnalyticsPeriod,
     loading,
     errors,
-
-    // Fetching functions
     fetchResource,
     fetchPortfolioData,
     getRecord,
-
-    // CRUD functions
     addRecord,
     updateRecord,
     deleteRecord,
-
-    // Profile management
-    updateProfile
+    updateProfile,
+    fetchAnalytics
   };
 
   return (
@@ -597,25 +510,14 @@ export function PortfolioProvider({ children }) {
   );
 }
 
-// ==========================================
-// CUSTOM HOOK
-// ==========================================
-
 export function usePortfolio() {
-
   const context = useContext(PortfolioContext);
 
   if (!context) {
-
-    throw new Error(
-      "usePortfolio must be used inside PortfolioProvider."
-    );
+    throw new Error("usePortfolio must be used inside PortfolioProvider.");
   }
 
   return context;
 }
 
-// Static data export for existing components
-export default {
-  navigation
-};
+export default { navigation };

@@ -153,7 +153,6 @@ export default function AdminLayout() {
       <div className="flex-1 min-w-0 flex flex-col">
 
         <AdminHeader
-          profile={profile}
           onMenuClick={() => setMobileOpen(true)}
           onProfile={handleProfileOpen}
         />

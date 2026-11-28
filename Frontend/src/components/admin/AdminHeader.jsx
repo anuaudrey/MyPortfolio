@@ -1,6 +1,6 @@
-
 import { Menu, ChevronDown } from "lucide-react";
 import { useLocation } from "react-router-dom";
+import { usePortfolio } from "../../data/PortfolioData";
 
 const pageNames = {
   "/admin": "Dashboard",
@@ -12,17 +12,29 @@ const pageNames = {
 
 export default function AdminHeader({
   onMenuClick,
-  onProfile,
-  profile
+  onProfile
 }) {
+
+  // Retrieve profile from centralized portfolio data
+  const { profile, loading } = usePortfolio();
 
   const location = useLocation();
 
   const currentPage =
     pageNames[location.pathname] || "Administration";
 
-  const initials = (profile.name || "Administrator")
-    .split(" ")
+  // Retrieve actual profile name
+  const profileName =
+    profile?.name || "Administrator";
+
+  // Retrieve actual profile picture
+  const profilePicture =
+    profile?.picture || "";
+
+  // Generate initials if no profile picture exists
+  const initials = profileName
+    .trim()
+    .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
     .map((word) => word[0])
@@ -45,11 +57,15 @@ export default function AdminHeader({
       <div className="flex items-center gap-3 min-w-0">
 
         <button
+          type="button"
           onClick={onMenuClick}
           aria-label="Open navigation menu"
           className="lg:hidden p-2 rounded-lg hover:bg-pink-100"
         >
-          <Menu size={24} className="text-[#883b57]" />
+          <Menu
+            size={24}
+            className="text-[#883b57]"
+          />
         </button>
 
         <div className="min-w-0">
@@ -69,6 +85,7 @@ export default function AdminHeader({
       {/* Profile button */}
 
       <button
+        type="button"
         onClick={onProfile}
         className="
           flex items-center gap-3
@@ -80,13 +97,29 @@ export default function AdminHeader({
         aria-label="Edit my profile"
       >
 
-        {profile.picture ? (
+        {/* Profile picture */}
+
+        {loading.profile ? (
+
+          <div className="
+            w-11 h-11 rounded-full
+            bg-pink-100 animate-pulse shrink-0
+          " />
+
+        ) : profilePicture ? (
+
           <img
-            src={profile.picture}
-            alt="Profile"
-            className="w-11 h-11 rounded-full object-cover shrink-0"
+            src={profilePicture}
+            alt={`${profileName}'s profile`}
+            className="
+              w-11 h-11 rounded-full
+              object-cover shrink-0
+              border-2 border-pink-100
+            "
           />
+
         ) : (
+
           <div className="
             w-11 h-11 rounded-full
             bg-[#f6c9d8]
@@ -96,12 +129,19 @@ export default function AdminHeader({
           ">
             {initials}
           </div>
+
         )}
+
+        {/* Profile name and role */}
 
         <div className="hidden sm:block text-left min-w-0">
 
           <p className="font-semibold text-sm truncate max-w-40">
-            {profile.name || "Administrator"}
+
+            {loading.profile
+              ? "Loading..."
+              : profileName}
+
           </p>
 
           <p className="text-xs text-[#986476]">

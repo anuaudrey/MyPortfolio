@@ -20,10 +20,6 @@ import {
   emptyProfile
 } from "../../data/PortfolioData";
 
-// ==========================================
-// REUSABLE FORM FIELD
-// ==========================================
-
 function ProfileField({
   label,
   name,
@@ -83,10 +79,6 @@ function ProfileField({
   );
 }
 
-// ==========================================
-// REUSABLE PROFILE SECTION
-// ==========================================
-
 function ProfileSection({ title, icon: Icon, children }) {
   return (
     <section className="admin-card p-4 sm:p-5 space-y-5">
@@ -112,18 +104,10 @@ function ProfileSection({ title, icon: Icon, children }) {
   );
 }
 
-// ==========================================
-// PROFILE PANEL COMPONENT
-// ==========================================
-
 export default function ProfilePanel({
   open,
   onOpenChange
 }) {
-
-  // ========================================
-  // CENTRALIZED PORTFOLIO DATA
-  // ========================================
 
   const {
     profile,
@@ -132,10 +116,6 @@ export default function ProfilePanel({
     errors,
     fetchResource
   } = usePortfolio();
-
-  // ========================================
-  // LOCAL FORM STATES
-  // ========================================
 
   const [formData, setFormData] = useState(emptyProfile);
 
@@ -161,10 +141,9 @@ export default function ProfilePanel({
     loading.profile ||
     Boolean(errors.profile);
 
-  // ========================================
+ 
   // LOAD EXISTING PROFILE INFORMATION
-  // ========================================
-
+ 
   useEffect(() => {
 
     if (open) {
@@ -185,9 +164,9 @@ export default function ProfilePanel({
 
   }, [open, profile]);
 
-  // ========================================
+ 
   // CREATE PROFILE PICTURE PREVIEW
-  // ========================================
+ 
 
   useEffect(() => {
 
@@ -202,15 +181,12 @@ export default function ProfilePanel({
 
     setPicturePreview(previewUrl);
 
-    // Release temporary browser memory
     return () => URL.revokeObjectURL(previewUrl);
 
   }, [open, pictureFile]);
 
-  // ========================================
+ 
   // CREATE RESUME PREVIEW
-  // ========================================
-
   useEffect(() => {
 
     if (!open || !resumeFile) {
@@ -224,14 +200,9 @@ export default function ProfilePanel({
 
     setResumePreview(previewUrl);
 
-    // Release temporary browser memory
     return () => URL.revokeObjectURL(previewUrl);
 
   }, [open, resumeFile]);
-
-  // ========================================
-  // HANDLE TEXT FIELD CHANGES
-  // ========================================
 
   function handleChange(event) {
 
@@ -242,10 +213,6 @@ export default function ProfilePanel({
       [name]: value
     }));
   }
-
-  // ========================================
-  // HANDLE PROFILE PICTURE SELECTION
-  // ========================================
 
   function handlePictureChange(event) {
 
@@ -263,7 +230,6 @@ export default function ProfilePanel({
       "image/webp"
     ];
 
-    // Validate picture format
     if (!allowedTypes.includes(file.type)) {
 
       setError(
@@ -273,7 +239,6 @@ export default function ProfilePanel({
       return;
     }
 
-    // Validate picture size
     if (file.size > 1024 * 1024) {
 
       setError(
@@ -282,17 +247,9 @@ export default function ProfilePanel({
 
       return;
     }
-
-    // Store the actual file for backend upload
     setPictureFile(file);
-
-    // Cancel any previous removal request
     setRemovePicture(false);
   }
-
-  // ========================================
-  // REMOVE PROFILE PICTURE
-  // ========================================
 
   function handleRemovePicture() {
 
@@ -306,10 +263,6 @@ export default function ProfilePanel({
       picture: ""
     }));
   }
-
-  // ========================================
-  // HANDLE RESUME SELECTION
-  // ========================================
 
   function handleResumeChange(event) {
 
@@ -353,10 +306,6 @@ export default function ProfilePanel({
     }));
   }
 
-  // ========================================
-  // REMOVE RESUME
-  // ========================================
-
   function handleRemoveResume() {
 
     setResumeFile(null);
@@ -371,9 +320,9 @@ export default function ProfilePanel({
     }));
   }
 
-  // ========================================
+ 
   // SAVE PROFILE TO BACKEND
-  // ========================================
+ 
 
   async function handleSubmit(event) {
 
@@ -419,9 +368,9 @@ export default function ProfilePanel({
     }
   }
 
-  // ========================================
+ 
   // DERIVED DISPLAY VALUES
-  // ========================================
+ 
 
   // Display selected picture or existing Cloudinary picture
   const currentPictureUrl = removePicture
@@ -446,9 +395,9 @@ export default function ProfilePanel({
     .join("")
     .toUpperCase();
 
-  // ========================================
+ 
   // PROFILE PANEL INTERFACE
-  // ========================================
+ 
 
   return (
     <Dialog.Root
@@ -964,18 +913,13 @@ export default function ProfilePanel({
 
                   <p className="text-xs leading-relaxed text-[#986476]">
                     Your resume is uploaded to cloud storage when
-                    you save your profile. It can be displayed on
-                    your public portfolio once the public resume
-                    link is connected.
+                    you save your profile. It will be displayed on
+                    your public portfolio.
                   </p>
 
                 </ProfileSection>
 
               </fieldset>
-
-              {/* ==================================
-                  FORM ERROR MESSAGE
-              ================================== */}
 
               {error && (
 
@@ -992,9 +936,6 @@ export default function ProfilePanel({
 
             </div>
 
-            {/* ==================================
-                FIXED FOOTER
-            ================================== */}
 
             <div className="border-t border-pink-200 bg-white px-4 py-4 sm:px-6">
 

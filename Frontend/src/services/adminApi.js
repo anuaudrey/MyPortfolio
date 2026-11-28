@@ -70,5 +70,22 @@ export const adminApi = {
         ? data
         : JSON.stringify(data)
     });
+  },
+
+   // Record visitor activity
+  trackVisit(data) {
+    return request("/api/analytics/track", {
+      method: "POST",
+      body: JSON.stringify(data),
+      keepalive: true
+    });
+  },
+
+  // Retrieve portfolio analytics
+  getAnalytics(days = 7, signal) {
+    return request(`/api/analytics?days=${days}`, {
+      signal,
+      cache: "no-store"
+    });
   }
 };
