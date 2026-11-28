@@ -9,7 +9,7 @@
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
 import ProjectCard from "../components/ProjectCard";
-import portfolioData from "../data/portfolioData";
+import portfolioData from "../data/PortfolioData";
 
 function Projects() {
   const {projects} = portfolioData;

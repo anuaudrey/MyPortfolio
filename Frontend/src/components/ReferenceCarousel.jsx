@@ -6,7 +6,7 @@
  * This is a reusable reference carousel component that displays a testimonial(reference) from a client or colleague. It includes the person's name, company, position, and their quote. The carousel allows users to navigate through multiple testimonials using previous and next buttons, as well as indicators for each testimonial.
  */
 import { useState } from "react";
-import portfolioData from "../data/portfolioData";
+import portfolioData from "../data/PortfolioData";
 
 export default function ReferenceCarousel() {
   const { testimonials } = portfolioData;

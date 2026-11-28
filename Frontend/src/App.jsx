@@ -1,26 +1,52 @@
-// src/App.jsx
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Outlet
+} from "react-router-dom";
 
 
+import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Services from "./pages/Services";
 import References from "./pages/References";
 import Contact from "./pages/Contact";
-import Navbar from "./components/Navbar";
 import NotFound from "./pages/NotFound";
+
+import AdminLayout from "./components/admin/AdminLayout";
+import Dashboard from "./pages/admin/Dashboard";
+import AdminUsers from "./pages/admin/Users";
+import AdminServices from "./pages/admin/Services";
+import AdminProjects from "./pages/admin/Projects";
+import AdminReferences from "./pages/admin/References";
+
+import {PortfolioProvider} from "./data/PortfolioData";
+function PublicLayout() {
+  return (
+    <div className="min-h-screen bg-[#f7f4f0] text-[#292624] flex flex-col">
+      <Navbar />
+
+      <main className="flex-1">
+        <Outlet />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
 
 function App() {
   return (
+    <PortfolioProvider>
     <BrowserRouter>
-      <div className="min-h-screen bg-[#f7f4f0] text-[#292624]">
-       <Navbar />
+      <Routes>
 
-        <Routes>
+        {/* Public Portfolio */}
+        <Route element={<PublicLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
@@ -28,11 +54,20 @@ function App() {
           <Route path="/references" element={<References />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
+        </Route>
 
-        <Footer />
-      </div>
+        {/* Admin Panel */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="services" element={<AdminServices />} />
+          <Route path="projects" element={<AdminProjects />} />
+          <Route path="references" element={<AdminReferences />} />
+        </Route>
+
+      </Routes>
     </BrowserRouter>
+    </PortfolioProvider>
   );
 }
 

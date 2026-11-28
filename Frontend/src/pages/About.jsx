@@ -9,7 +9,7 @@ import Button from "../components/Button";
 import ImageWithFallback from "../components/ImageWithFallback";
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
-import portfolioData from "../data/portfolioData";
+import portfolioData from "../data/PortfolioData";
 
 const { personal} = portfolioData;
 

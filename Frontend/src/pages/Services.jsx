@@ -9,7 +9,7 @@
 
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
-import portfolioData from "../data/portfolioData";
+import portfolioData from "../data/PortfolioData";
 import ImageWithFallback from "../components/ImageWithFallback";
 
 export default function Services() {

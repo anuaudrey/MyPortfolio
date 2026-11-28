@@ -7,7 +7,7 @@
  */
 import PageTransition from "../components/PageTransition";
 import ContactForm from "../components/ContactForm";
-import portfolioData from "../data/portfolioData";
+import portfolioData from "../data/PortfolioData";
 import SectionHeading from "../components/SectionHeading";
 function Contact() {
   const { personal } = portfolioData;

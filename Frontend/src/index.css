@@ -20,8 +20,8 @@ body {
   background: #b68f86;
   color: white;
 }
-/* This is the css for the technology carousel  */
-.technology-track {
+/*This is the css for the technology carousel */
+ .technology-track {
   animation: technology-scroll 10s linear infinite;
 }
 
@@ -38,3 +38,68 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* @import "tailwindcss";
+
+:root {
+  font-family: "Inter", Arial, sans-serif;
+  color: #35232d;
+  background: #fffafb;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.admin-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #f5d6e0;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(176, 83, 118, 0.05);
+}
+
+.admin-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #edcbd6;
+  border-radius: 10px;
+  background: white;
+  outline: none;
+}
+
+.admin-input:focus {
+  border-color: #d65d87;
+  box-shadow: 0 0 0 3px #fce4ed;
+}
+
+.btn-pink {
+  background: #cf5b82;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+}
+
+.btn-pink:hover {
+  background: #b9446d;
+}
+
+.btn-outline {
+  background: white;
+  color: #9c3659;
+  border: 1px solid #e9b5c7;
+  border-radius: 10px;
+  padding: 9px 14px;
+}
+
+.btn-outline:hover {
+  background: #fff0f5;
+} */

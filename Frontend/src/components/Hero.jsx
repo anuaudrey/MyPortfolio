@@ -11,7 +11,7 @@
  * Profile image: shot by Audrey Anulegeh
  */
 import Button from "./Button";
-import portfolioData from "../data/portfolioData";
+import portfolioData from "../data/PortfolioData";
 
 function Hero() {
   const { personal } = portfolioData;

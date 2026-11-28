@@ -9,7 +9,7 @@
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
 import ReferenceCard from "../components/ReferenceCard";
-import PortfolioData from "../data/portfolioData";
+import PortfolioData from "../data/PortfolioData";
 
 export default function References() {
   const { testimonials } = PortfolioData;

@@ -1,0 +1,176 @@
+
+/* Admin color palette */
+
+.admin-layout,
+.admin-dialog {
+  --admin-primary: #cf5b82;
+  --admin-primary-dark: #b9446d;
+  --admin-background: #fffafb;
+  --admin-light: #fff0f5;
+  --admin-border: #f0d2dc;
+  --admin-text: #35232d;
+  --admin-muted: #986476;
+
+  color: var(--admin-text);
+  font-family: "Inter", Arial, sans-serif;
+}
+
+.admin-layout {
+  background: var(--admin-background);
+  min-height: 100dvh;
+}
+
+.admin-layout ::selection,
+.admin-dialog ::selection {
+  background: #f5b9cd;
+  color: #73374c;
+}
+
+/* Cards */
+
+.admin-card {
+  background: white;
+  border: 1px solid #f5d6e0;
+  border-radius: 18px;
+  box-shadow: 0 5px 22px rgba(176, 83, 118, 0.05);
+  min-width: 0;
+}
+
+/* Form inputs */
+
+.admin-input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 14px;
+  border: 1px solid #edcbd6;
+  border-radius: 10px;
+  background: white;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-input:focus {
+  border-color: #d65d87;
+  box-shadow: 0 0 0 3px #fce4ed;
+}
+
+/* Search input */
+
+.admin-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid #edcbd6;
+  border-radius: 10px;
+  background: white;
+  width: 100%;
+}
+
+.admin-search:focus-within {
+  border-color: #d65d87;
+  box-shadow: 0 0 0 3px #fce4ed;
+}
+
+.admin-search input {
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+}
+
+.admin-search svg {
+  flex-shrink: 0;
+  color: #a56b80;
+}
+
+/* Buttons */
+
+.btn-pink {
+  background: #cf5b82;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-pink:hover {
+  background: #b9446d;
+}
+
+.btn-outline {
+  background: white;
+  color: #9c3659;
+  border: 1px solid #e9b5c7;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-outline:hover {
+  background: #fff0f5;
+}
+
+.btn-pink:disabled,
+.btn-outline:disabled {
+  opacity: 0.6;
+}
+
+/* Sidebar scrollbar */
+
+.admin-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #e9b5c7 transparent;
+}
+
+/* Profile panel animation */
+
+.profile-panel[data-state="open"] {
+  animation: slide-in 0.3s ease-out;
+}
+
+.profile-panel[data-state="closed"] {
+  animation: slide-out 0.3s ease-in;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Accessibility */
+
+.admin-layout button:focus-visible,
+.admin-layout a:focus-visible,
+.admin-dialog button:focus-visible {
+  outline: 2px solid #cf5b82;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-layout *,
+  .admin-dialog * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

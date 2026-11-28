@@ -5,7 +5,7 @@
  * Description:
  * This is a reusable technology carousel component that displays a horizontal scrolling list of technologies I work with. Each technology is represented by its icon and name.
  */
-import portfolioData from "../data/portfolioData";
+import portfolioData from "../data/PortfolioData";
 
 export default function TechnologyCarousel() {
   const { technologies } = portfolioData;
