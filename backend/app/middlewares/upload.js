@@ -1,45 +1,32 @@
 const multer = require('multer');
 
-// Temporarily store uploaded files in memory
 const storage = multer.memoryStorage();
 
-// Validate uploaded file types
+const allowedImageTypes = [
+    'image/jpeg',
+    'image/png',
+    'image/webp'
+];
+
 function fileFilter(req, file, cb) {
-
-    // Profile picture validation
-    if (file.fieldname === 'picture') {
-
-        const allowedTypes = [
-            'image/jpeg',
-            'image/png',
-            'image/webp'
-        ];
-
-        if (!allowedTypes.includes(file.mimetype)) {
-            return cb(
-                new Error('Only JPG, PNG and WebP images are allowed.')
-            );
+    if (file.fieldname === 'picture' || file.fieldname === 'image') {
+        if (!allowedImageTypes.includes(file.mimetype)) {
+            return cb(new Error('Only JPG, PNG and WebP images are allowed.'));
         }
-    }
-
-    // Resume validation
-    if (file.fieldname === 'resume') {
-
+    } else if (file.fieldname === 'resume') {
         if (file.mimetype !== 'application/pdf') {
-            return cb(
-                new Error('The resume must be a PDF file.')
-            );
+            return cb(new Error('The resume must be a PDF file.'));
         }
+    } else {
+        return cb(new Error('Invalid upload field.'));
     }
 
     cb(null, true);
 }
 
-// Configure Multer
 const upload = multer({
     storage: storage,
     fileFilter: fileFilter,
-
     limits: {
         fileSize: 5 * 1024 * 1024,
         files: 2,
@@ -48,26 +35,28 @@ const upload = multer({
     }
 });
 
-// Receive a profile picture and a resume
 const profileUpload = upload.fields([
-    {
-        name: 'picture',
-        maxCount: 1
-    },
-    {
-        name: 'resume',
-        maxCount: 1
-    }
+    { name: 'picture', maxCount: 1 },
+    { name: 'resume', maxCount: 1 }
 ]);
 
-// Validate individual file sizes and basic file signatures
-function validateProfileFiles(req, res, next) {
+const projectUpload = upload.single('image');
 
+function isValidImage(buffer) {
+    const isJpeg = buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+
+    const isPng = buffer.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+
+    const isWebp = buffer.subarray(0, 4).toString() === 'RIFF' && buffer.subarray(8, 12).toString() === 'WEBP';
+
+    return isJpeg || isPng || isWebp;
+}
+
+function validateProfileFiles(req, res, next) {
     const picture = req.files?.picture?.[0];
     const resume = req.files?.resume?.[0];
 
     if (picture) {
-
         if (picture.size > 1024 * 1024) {
             return res.status(400).json({
                 success: false,
@@ -75,22 +64,7 @@ function validateProfileFiles(req, res, next) {
             });
         }
 
-        const buffer = picture.buffer;
-
-        const isJpeg =
-            buffer[0] === 0xff &&
-            buffer[1] === 0xd8 &&
-            buffer[2] === 0xff;
-
-        const isPng = buffer.subarray(0, 8).equals(
-            Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])
-        );
-
-        const isWebp =
-            buffer.subarray(0, 4).toString() === 'RIFF' &&
-            buffer.subarray(8, 12).toString() === 'WEBP';
-
-        if (!isJpeg && !isPng && !isWebp) {
+        if (!isValidImage(picture.buffer)) {
             return res.status(400).json({
                 success: false,
                 message: 'Invalid image file.'
@@ -99,9 +73,7 @@ function validateProfileFiles(req, res, next) {
     }
 
     if (resume) {
-
-        const isPdf =
-            resume.buffer.subarray(0, 5).toString() === '%PDF-';
+        const isPdf = resume.buffer.subarray(0, 5).toString() === '%PDF-';
 
         if (!isPdf) {
             return res.status(400).json({
@@ -114,11 +86,23 @@ function validateProfileFiles(req, res, next) {
     next();
 }
 
-// Handle upload errors
+function validateProjectFile(req, res, next) {
+    const image = req.file;
+
+    if (image) {
+        if (!isValidImage(image.buffer)) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid project image file.'
+            });
+        }
+    }
+
+    next();
+}
+
 function handleProfileUpload(req, res, next) {
-
     profileUpload(req, res, function (err) {
-
         if (err) {
             return res.status(400).json({
                 success: false,
@@ -130,6 +114,20 @@ function handleProfileUpload(req, res, next) {
     });
 }
 
+function handleProjectUpload(req, res, next) {
+    projectUpload(req, res, function (err) {
+        if (err) {
+            return res.status(400).json({
+                success: false,
+                message: err.message
+            });
+        }
+
+        validateProjectFile(req, res, next);
+    });
+}
+
 module.exports = {
-    handleProfileUpload
+    handleProfileUpload,
+    handleProjectUpload
 };

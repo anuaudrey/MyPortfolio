@@ -10,49 +10,44 @@
  * Image/Icons credits:
  * Logo: Created by Audrey Anulegeh
  */
-
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import portfolioData from "../data/PortfolioData";
+import { usePortfolio } from "../data/PortfolioData";
 import Logo from "../assets/images/logo.png";
+
 function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const { navigation, personal } = portfolioData;
+  const { navigation, profile, loading } = usePortfolio();
 
   return (
     <header className="z-20 border-b border-[#ded7d0]/70 bg-[#f7f4f0]/95 backdrop-blur sticky top-0 w-full">
-       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-        {/* Logo */}
-        <Link
-          to="/"
-          onClick={() => setIsMenuOpen(false)}
-          className="flex items-center gap-3"
-        >
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5 lg:px-8">
+
+        <Link to="/" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 shrink-0">
           <div>
-            <img src={Logo} alt="Logo" className="h-35 w-20 rounded-full " />
+            <img src={Logo} alt="Logo" className="w-20 h-auto rounded-full" />
           </div>
 
           <div className="hidden sm:block">
             <p className="text-sm font-medium text-[#292624]">
-              {personal.name}
+              {loading.profile ? "Loading..." : profile.name || "My Portfolio"}
             </p>
 
             <p className="text-[10px] uppercase tracking-[0.15em] text-[#8b817a]">
-              Software Engineering
+              {profile.title}
             </p>
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {navigation.map((item) => (
             <NavLink
               key={item.path}
               to={item.path}
+              end={item.path === "/"}
               className={({ isActive }) =>
-                `block rounded-full px-4 py-2 text-sm transition-colors ${
+                `block whitespace-nowrap rounded-full px-4 py-2 text-sm transition-colors ${
                   isActive
                     ? "bg-[#ead8d4] text-[#292624]"
                     : "text-[#77716b] hover:text-[#292624]"
@@ -64,34 +59,34 @@ function Navbar() {
           ))}
         </nav>
 
-        {/* Mobile Button */}
         <button
           type="button"
           aria-label="Toggle navigation menu"
-          onClick={() => setIsMenuOpen((previous) => !previous)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+          aria-expanded={isMenuOpen}
+          onClick={() => setIsMenuOpen(previous => !previous)}
+          className="flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 xl:hidden"
         >
           <span className="h-px w-5 bg-[#292624]" />
           <span className="h-px w-5 bg-[#292624]" />
           <span className="h-px w-5 bg-[#292624]" />
         </button>
+
       </div>
 
-     
-      {/* Mobile Navigation */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.nav
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-[#ded7d0] md:hidden"
+            className="overflow-hidden border-t border-[#ded7d0] xl:hidden"
           >
             <div className="flex flex-col gap-1 px-6 py-4">
               {navigation.map((item) => (
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  end={item.path === "/"}
                   onClick={() => setIsMenuOpen(false)}
                   className={({ isActive }) =>
                     `rounded-full px-4 py-3 text-sm transition-colors ${
@@ -108,6 +103,7 @@ function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
+
     </header>
   );
 }

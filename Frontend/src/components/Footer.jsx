@@ -10,21 +10,19 @@
  * Logo: Created by Audrey Anulegeh
  * icons: gotten from https://www.flaticon.com/free-icons/github and https://www.flaticon.com/free-icons/linkedin
  */
-
 import { Link } from "react-router-dom";
-import portfolioData from "../data/PortfolioData";
+import { usePortfolio } from "../data/PortfolioData";
 import logo from "../assets/images/logo.png";
 import github from "../assets/images/github.png";
 import linkedin from "../assets/images/linkedin.png";
 
 function Footer() {
-  const { personal } = portfolioData;
+  const { profile, loading } = usePortfolio();
 
   return (
     <footer className="border-t border-[#ded7d0] bg-[#f7f4f0] mt-60">
-      <div className="mx-auto flex h-[150px] max-w-7xl items-center justify-between px-6 lg:px-8">
+      <div className="mx-auto flex min-h-[150px] max-w-7xl flex-col items-center justify-between gap-6 px-6 py-8 text-center md:flex-row md:text-left lg:px-8">
 
-        {/* Logo + Message */}
         <div className="flex items-center gap-4">
           <Link to="/">
             <img
@@ -40,42 +38,70 @@ function Footer() {
           </p>
         </div>
 
-        {/* Personal Information */}
         <div className="flex flex-col gap-1 text-xs text-[#77716b]">
-          <a
-            href={`mailto:${personal.email}`}
-            className="transition-colors hover:text-[#292624]"
-          >
-            {personal.email}
-          </a>
 
-          <a
-            href={`tel:${personal.phone}`}
-            className="transition-colors hover:text-[#292624]"
-          >
-            {personal.phone}
-          </a>
+          {loading.profile ? (
+            <p>Loading contact information...</p>
+          ) : (
+            <>
+              {profile.email && (
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="transition-colors hover:text-[#292624]"
+                >
+                  {profile.email}
+                </a>
+              )}
 
-          <p>{personal.location}</p>
+              {personal.phone && (
+                <a
+                  href={`tel:${personal.phone}`}
+                  className="transition-colors hover:text-[#292624]"
+                >
+                  {personal.phone}
+                </a>
+              )}
+
+              {profile.location && (
+                <p>{profile.location}</p>
+              )}
+            </>
+          )}
+
         </div>
 
-        {/* Social Links */}
         <div className="flex items-center gap-4">
-          <a target="_blank" rel="noreferrer" href={personal.github}>
-            <img
-              src={github}
-              alt="GitHub"
-              className="h-5 w-5"
-            />
-          </a>
 
-          <a  target="_blank" rel="noreferrer" href={personal.linkedin}>
-            <img
-              src={linkedin}
-              alt="LinkedIn"
-              className="h-5 w-5"
-            />
-          </a>
+          {profile.githubUrl && (
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={profile.githubUrl}
+              aria-label="GitHub profile"
+            >
+              <img
+                src={github}
+                alt="GitHub"
+                className="h-5 w-5"
+              />
+            </a>
+          )}
+
+          {profile.linkedinUrl && (
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href={profile.linkedinUrl}
+              aria-label="LinkedIn profile"
+            >
+              <img
+                src={linkedin}
+                alt="LinkedIn"
+                className="h-5 w-5"
+              />
+            </a>
+          )}
+
         </div>
       </div>
     </footer>

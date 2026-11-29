@@ -189,10 +189,17 @@
 
 //   ],
 // };
-
-// export default portfolioData;
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { adminApi } from "../services/adminApi";
+import logo from "../assets/images/logo.png";
+import html from "../assets/images/html.png";
+import css from "../assets/images/css.png";
+import javascript from "../assets/images/js.png";
+import react from "../assets/images/react.png";
+import python from "../assets/images/python.png";
+import csharp from "../assets/images/cSharp.png";
+import cpp from "../assets/images/cpp.png";
+import sql from "../assets/images/sql.png";
 
 const navigation = [
   { label: "Home", path: "/" },
@@ -202,6 +209,17 @@ const navigation = [
   { label: "References", path: "/references" },
   { label: "Contact", path: "/contact" },
   { label: "Admin Dashboard", path: "/admin" }
+];
+
+const technologies = [
+  { id: 1, name: "HTML", icon: html },
+  { id: 2, name: "CSS", icon: css },
+  { id: 3, name: "JavaScript", icon: javascript },
+  { id: 4, name: "React", icon: react },
+  { id: 5, name: "Python", icon: python },
+  { id: 6, name: "C#", icon: csharp },
+  { id: 7, name: "C++", icon: cpp },
+  { id: 8, name: "SQL", icon: sql }
 ];
 
 export const emptyProfile = {
@@ -216,7 +234,9 @@ export const emptyProfile = {
   linkedinUrl: "",
   githubUrl: "",
   resumeUrl: "",
-  resumeFileName: ""
+  resumeFileName: "",
+  phone: "+1 (123) 456-7890",
+  logo: logo
 };
 
 export const emptyAnalytics = {
@@ -231,8 +251,15 @@ export const emptyAnalytics = {
 
 const PortfolioContext = createContext(null);
 
-export function PortfolioProvider({ children }) {
+function getRecordId(record) {
+  return record?._id || record?.id;
+}
 
+function isValidProject(project) {
+  return Boolean(getRecordId(project) && typeof project.title === "string" && project.title.trim() && typeof project.description === "string" && project.description.trim());
+}
+
+export function PortfolioProvider({ children }) {
   const [profile, setProfile] = useState(emptyProfile);
   const [projects, setProjects] = useState([]);
   const [services, setServices] = useState([]);
@@ -266,27 +293,41 @@ export function PortfolioProvider({ children }) {
       case "profile":
         setProfile({ ...emptyProfile, ...data });
         break;
-
       case "projects":
         setProjects(data);
         break;
-
       case "services":
         setServices(data);
         break;
-
       case "references":
         setReferences(data);
         break;
-
       case "users":
         setUsers(data);
         break;
-
       default:
         throw new Error(`Unknown resource: ${resource}`);
     }
   }, []);
+
+  function updateCollection(resource, updater) {
+    switch (resource) {
+      case "projects":
+        setProjects(updater);
+        break;
+      case "services":
+        setServices(updater);
+        break;
+      case "references":
+        setReferences(updater);
+        break;
+      case "users":
+        setUsers(updater);
+        break;
+      default:
+        throw new Error(`Unknown resource: ${resource}`);
+    }
+  }
 
   const fetchResource = useCallback(async (resource) => {
     setLoading(previous => ({ ...previous, [resource]: true }));
@@ -314,7 +355,6 @@ export function PortfolioProvider({ children }) {
       }
 
       setErrors(previous => ({ ...previous, [resource]: error.message }));
-
       throw error;
 
     } finally {
@@ -342,6 +382,18 @@ export function PortfolioProvider({ children }) {
   async function addRecord(resource, data) {
     const result = await adminApi.create(resource, data);
 
+    if (resource === "projects" && !isValidProject(result)) {
+      await fetchResource(resource).catch(() => {});
+      throw new Error("The server reported success but returned incomplete project data. Check the records before trying again.");
+    }
+
+    if (result && getRecordId(result)) {
+      updateCollection(resource, previous => [
+        ...previous.filter(record => getRecordId(record) !== getRecordId(result)),
+        result
+      ]);
+    }
+
     await fetchResource(resource).catch(() => {});
 
     return result;
@@ -350,6 +402,15 @@ export function PortfolioProvider({ children }) {
   async function updateRecord(resource, id, data) {
     const result = await adminApi.update(resource, id, data);
 
+    if (resource === "projects" && !isValidProject(result)) {
+      await fetchResource(resource).catch(() => {});
+      throw new Error("The server reported success but returned incomplete project data. Check the updated record.");
+    }
+
+    if (result && getRecordId(result)) {
+      updateCollection(resource, previous => previous.map(record => getRecordId(record) === id ? { ...record, ...result } : record));
+    }
+
     await fetchResource(resource).catch(() => {});
 
     return result;
@@ -357,6 +418,8 @@ export function PortfolioProvider({ children }) {
 
   async function deleteRecord(resource, id) {
     const result = await adminApi.remove(resource, id);
+
+    updateCollection(resource, previous => previous.filter(record => getRecordId(record) !== id));
 
     await fetchResource(resource).catch(() => {});
 
@@ -399,7 +462,6 @@ export function PortfolioProvider({ children }) {
     const updatedProfile = await adminApi.updateProfile(formData);
 
     updateResourceState("profile", updatedProfile);
-
     setErrors(previous => ({ ...previous, profile: "" }));
 
     return updatedProfile;
@@ -415,7 +477,6 @@ export function PortfolioProvider({ children }) {
     analyticsRequest.current?.abort();
 
     const controller = new AbortController();
-
     analyticsRequest.current = controller;
 
     setLoading(previous => ({ ...previous, analytics: true }));
@@ -424,12 +485,7 @@ export function PortfolioProvider({ children }) {
     try {
       const data = await adminApi.getAnalytics(period, controller.signal);
 
-      if (
-        !data ||
-        !Array.isArray(data.daily) ||
-        !Array.isArray(data.popularPages) ||
-        Number(data.period) !== period
-      ) {
+      if (!data || !Array.isArray(data.daily) || !Array.isArray(data.popularPages) || Number(data.period) !== period) {
         throw new Error("Invalid analytics data received.");
       }
 
@@ -466,7 +522,6 @@ export function PortfolioProvider({ children }) {
     } finally {
       if (analyticsRequest.current === controller) {
         analyticsRequest.current = null;
-
         setLoading(previous => ({ ...previous, analytics: false }));
       }
     }
@@ -482,11 +537,13 @@ export function PortfolioProvider({ children }) {
 
   const value = {
     navigation,
+    technologies,
     profile,
     personal: profile,
     projects,
     services,
     references,
+    testimonials: references,
     users,
     analytics,
     analyticsPeriod,
@@ -520,4 +577,4 @@ export function usePortfolio() {
   return context;
 }
 
-export default { navigation };
+export default { navigation, technologies };
