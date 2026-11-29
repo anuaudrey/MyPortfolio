@@ -1,24 +1,46 @@
-/*
- * Author: Audrey Anulegeh
- * lastly modified: 3 October 2026
- *
- * Description:
- * This is a reusable reference card component that displays a testimonial(reference) from a client or colleague. It includes the person's name, company, position, and their quote.
- */
-
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
 import ReferenceCard from "../components/ReferenceCard";
-import PortfolioData from "../data/PortfolioData";
+import { usePortfolio } from "../data/PortfolioData";
 
 export default function References() {
-  const { testimonials } = PortfolioData;
+  const { references, loading, errors, fetchResource } = usePortfolio();
+
   return (
     <PageTransition>
       <SectionHeading title="References" intro="Kind words from people I have worked with." />
-      <div className="grid gap-6 md:grid-cols-2">
-        {testimonials.map((testimonial) => <ReferenceCard key={testimonial.id} {...testimonial} />)}
-      </div>
+
+      {loading.references ? (
+        <div className="grid gap-6 md:grid-cols-2">
+          {[1, 2].map(index => (
+            <div key={index} className="rounded-3xl bg-[#E8C7C8]/60 p-7 animate-pulse">
+              <div className="h-6 w-full rounded bg-[#ded7d0]" />
+              <div className="mt-3 h-6 w-3/4 rounded bg-[#ded7d0]" />
+              <div className="mt-5 h-4 w-1/2 rounded bg-[#ded7d0]" />
+            </div>
+          ))}
+        </div>
+
+      ) : errors.references ? (
+        <div className="py-12 text-center">
+          <p className="text-[#77716b]">Unable to load references at the moment.</p>
+          <button type="button" onClick={() => fetchResource("references").catch(() => {})} className="mt-4 text-[#b68f86] underline">
+            Try again
+          </button>
+        </div>
+
+      ) : references.length === 0 ? (
+        <p className="py-12 text-center text-[#77716b]">
+          No references available yet.
+        </p>
+
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2">
+          {references.map(reference => (
+            <ReferenceCard key={reference.id || reference._id} {...reference} />
+          ))}
+        </div>
+      )}
     </PageTransition>
   );
 }

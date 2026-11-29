@@ -1,18 +1,14 @@
-let mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
-let referencesModel = mongoose.Schema(
-    {
-        name: String,
-        testimonial: String,
-        position: String,
-        company: String
-    },
-    {
-        collection: "references"
-    }
-);
+const referencesModel = mongoose.Schema({
+    name: { type: String, required: true, trim: true },
+    testimonial: { type: String, required: true, trim: true },
+    position: { type: String, required: true, trim: true },
+    company: { type: String, required: true, trim: true }
+}, {
+    collection: "references"
+});
 
-// Ensure virtual fields are serialised.
 referencesModel.set('toJSON', {
     virtuals: true,
     versionKey: false,

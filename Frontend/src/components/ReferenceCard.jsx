@@ -9,7 +9,7 @@ export default function ReferenceCard({ name, company, position, testimonial }) 
   return (
     <figure className="rounded-3xl bg-[#E8C7C8]/60 p-7">
       <blockquote className="font-display text-2xl leading-snug">“{testimonial}”</blockquote>
-      <figcaption className="mt-5 text-sm text-#E0B0FF">
+      <figcaption className="mt-5 text-sm text-[#E0B0FF]">
         <span className="font-bold font-serif">{name}</span>, {position} at {company}
       </figcaption>
     </figure>

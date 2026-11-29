@@ -40,7 +40,7 @@ const profileUpload = upload.fields([
     { name: 'resume', maxCount: 1 }
 ]);
 
-const projectUpload = upload.single('image');
+const imageUpload = upload.single('image');
 
 function isValidImage(buffer) {
     const isJpeg = buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
@@ -86,16 +86,14 @@ function validateProfileFiles(req, res, next) {
     next();
 }
 
-function validateProjectFile(req, res, next) {
+function validateImageFile(req, res, next) {
     const image = req.file;
 
-    if (image) {
-        if (!isValidImage(image.buffer)) {
-            return res.status(400).json({
-                success: false,
-                message: 'Invalid project image file.'
-            });
-        }
+    if (image && !isValidImage(image.buffer)) {
+        return res.status(400).json({
+            success: false,
+            message: 'Invalid image file.'
+        });
     }
 
     next();
@@ -114,8 +112,8 @@ function handleProfileUpload(req, res, next) {
     });
 }
 
-function handleProjectUpload(req, res, next) {
-    projectUpload(req, res, function (err) {
+function handleImageUpload(req, res, next) {
+    imageUpload(req, res, function (err) {
         if (err) {
             return res.status(400).json({
                 success: false,
@@ -123,11 +121,13 @@ function handleProjectUpload(req, res, next) {
             });
         }
 
-        validateProjectFile(req, res, next);
+        validateImageFile(req, res, next);
     });
 }
 
 module.exports = {
     handleProfileUpload,
-    handleProjectUpload
+    handleImageUpload,
+    handleProjectUpload: handleImageUpload,
+    handleServiceUpload: handleImageUpload
 };

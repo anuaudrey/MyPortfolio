@@ -1,21 +1,20 @@
-let mongoose = require('mongoose');
+const mongoose = require('mongoose');
 
-let servicesModel = mongoose.Schema(
-    {
-        title: String,
-        description: String
-    },
-    {
-        collection: "services"
-    }
-);
+const servicesModel = mongoose.Schema({
+    title: { type: String, required: true, trim: true },
+    description: { type: String, required: true, trim: true },
+    image: { type: String, default: "" },
+    imagePublicId: { type: String, default: "" }
+}, {
+    collection: "services"
+});
 
-// Ensure virtual fields are serialised.
 servicesModel.set('toJSON', {
     virtuals: true,
     versionKey: false,
     transform: function (doc, ret) {
         delete ret._id;
+        delete ret.imagePublicId;
     }
 });
 

@@ -1,67 +1,82 @@
-
-/*
- * Author: Audrey Anulegeh
- * lastly modified: 3 October 2026
- *
- * Description:
- * This is the Services page of the portfolio website. It showcases the services I offer, providing details such as the service title and description. The page uses reusable components like PageTransition, SectionHeading, and ImageWithFallback to create a visually appealing and responsive layout.
- */
-
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
-import portfolioData from "../data/PortfolioData";
+import { usePortfolio } from "../data/PortfolioData";
 import ImageWithFallback from "../components/ImageWithFallback";
 
 export default function Services() {
-  const { services } = portfolioData;
+  const { services, loading, errors, fetchResource } = usePortfolio();
 
   return (
     <PageTransition>
       <main className="bg-[#f7f4f0]">
         <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-24">
 
-          {/* Page introduction */}
-          <SectionHeading
-            title="What I Do"
-            intro="I create thoughtful digital solutions that combine clean development, intuitive design, and purposeful technology."
-          />
+          <SectionHeading title="What I Do" intro="I create thoughtful digital solutions that combine clean development, intuitive design, and purposeful technology." />
 
-          {/* Services */}
-          <div className="mt-16 grid gap-6 md:grid-cols-2">
+          {loading.services ? (
+            <div className="mt-16 grid gap-6 md:grid-cols-2">
+              {[1, 2, 3, 4].map(index => (
+                <div key={index} className="overflow-hidden rounded-3xl border border-[#ded7d0] bg-[#efeae4] animate-pulse">
+                  <div className="h-56 bg-[#ded7d0]" />
 
-            {services.map((service, index) => (
-              <article
-                key={service.id}
-                className="group overflow-hidden rounded-3xl border border-[#ded7d0] bg-[#efeae4] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                {/* Service image */}
-                <div className="h-56 overflow-hidden">
-                  <ImageWithFallback src={service.image} alt={service.title} className="h-full w-full transition-transform duration-500 group-hover:scale-105"
-                  />
+                  <div className="p-7">
+                    <div className="mb-4 h-4 w-16 rounded bg-[#ded7d0]" />
+                    <div className="h-7 w-2/3 rounded bg-[#ded7d0]" />
+                    <div className="mt-4 h-4 w-full rounded bg-[#ded7d0]" />
+                    <div className="mt-3 h-4 w-3/4 rounded bg-[#ded7d0]" />
+                  </div>
                 </div>
+              ))}
+            </div>
 
-                {/* Service content */}
-                <div className="p-7">
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="text-sm font-medium tracking-[0.2em] text-[#b68f86]">
-                      0{index + 1}
-                    </span>
+          ) : errors.services ? (
+            <div className="mt-16 py-12 text-center">
+              <p className="text-[#77716b]">
+                Unable to load services at the moment.
+              </p>
 
-                    <div className="h-px w-8 bg-[#ded7d0]" />
+              <button type="button" onClick={() => fetchResource("services").catch(() => {})} className="mt-4 text-[#b68f86] underline">
+                Try again
+              </button>
+            </div>
+
+          ) : services.length === 0 ? (
+            <p className="mt-16 py-12 text-center text-[#77716b]">
+              No services available yet.
+            </p>
+
+          ) : (
+            <div className="mt-16 grid gap-6 md:grid-cols-2">
+
+              {services.map((service, index) => (
+                <article key={service.id || service._id} className="group overflow-hidden rounded-3xl border border-[#ded7d0] bg-[#efeae4] transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+                  <div className="h-56 overflow-hidden">
+                    <ImageWithFallback src={service.image} alt={service.title} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
                   </div>
 
-                  <h2 className="text-2xl font-semibold text-[#292624]">
-                    {service.title}
-                  </h2>
+                  <div className="p-7">
+                    <div className="mb-4 flex items-center gap-3">
+                      <span className="text-sm font-medium tracking-[0.2em] text-[#b68f86]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
 
-                  <p className="mt-4 leading-7 text-[#77716b]">
-                    {service.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+                      <div className="h-px w-8 bg-[#ded7d0]" />
+                    </div>
 
-          </div>
+                    <h2 className="text-2xl font-semibold text-[#292624]">
+                      {service.title}
+                    </h2>
+
+                    <p className="mt-4 leading-7 text-[#77716b] whitespace-pre-line">
+                      {service.description}
+                    </p>
+                  </div>
+                </article>
+              ))}
+
+            </div>
+          )}
 
         </div>
       </main>
