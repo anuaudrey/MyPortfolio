@@ -1,4 +1,10 @@
-
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the layout component for the admin dashboard. It provides a consistent structure for all admin pages, including a sidebar for navigation, a header with the current page title and profile access, and a main content area where different admin pages are rendered. The component also manages state for sidebar collapse, mobile menu visibility, and profile panel visibility.
+ */
 import { useState } from "react";
 import { Outlet, useNavigate } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";

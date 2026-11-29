@@ -1,3 +1,15 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ *This file contains the controller functions for handling analytics-related operations in the application. It provides functionality to track public page visits and retrieve analytics data for the portfolio.
+ * The trackVisit function records a public page view by validating the submitted information and storing it in the database. It ensures that the visitorId, sessionId, eventId, and page are valid before saving the data.
+ * The getAnalytics function retrieves portfolio analytics for a specified period (7 or 30 days). It calculates total visits, total views, unique visitors, daily averages, and popular pages based on the recorded analytics data. The function also includes days with no visitors in the daily statistics.
+ * The controller uses the Analytics model to interact with the database and perform the necessary operations. It handles errors appropriately and returns JSON responses indicating the success or failure of the operations.
+ *
+*/
+
 const Analytics = require('../models/analytics');
 
 const publicPages = [

@@ -1,4 +1,10 @@
-
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ *  This is the sidebar component for the admin dashboard. It provides navigation links to different sections of the admin panel, including Dashboard, Users, Services, Projects, References, and Messages. The sidebar also includes buttons for accessing the profile panel and logging out. The component supports both collapsed and expanded states, as well as a mobile view with a close button.
+ */
 import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -11,7 +17,8 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Flower2,
-  X
+  X,
+  Mail
 } from "lucide-react";
 
 import Logo from "../../assets/images/logo.png";
@@ -41,7 +48,8 @@ const menuItems = [
     name: "References",
     path: "/admin/references",
     icon: Bookmark
-  }
+  },
+  { label: "Messages", path: "/admin/messages", icon: Mail }
 ];
 
 export default function AdminSidebar({

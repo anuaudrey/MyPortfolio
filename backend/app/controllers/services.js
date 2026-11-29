@@ -1,3 +1,14 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ *This file contains the controller functions for handling services-related operations in the application. It provides functionality to add, list, retrieve, edit, and delete services.
+ * The processAdd function validates the submitted service data and saves it to the database.
+ * The servicesList function retrieves all services from the database and returns them in a sorted order.
+*/
+
+console.log("SERVICES CONTROLLER LOADED:", __filename);
 const mongoose = require('mongoose');
 const ServicesModel = require('../models/services');
 const cloudinary = require('../../config/cloudinary');
@@ -67,6 +78,9 @@ module.exports.processAdd = async function (req, res, next) {
     let saved = false;
 
     try {
+        console.log("Request body:", req.body);
+        console.log("Uploaded file:", req.file?.originalname);
+
         const serviceData = getServiceData(req.body || {}, true);
 
         if (req.file) {
@@ -76,10 +90,19 @@ module.exports.processAdd = async function (req, res, next) {
             serviceData.imagePublicId = uploadedImage.public_id;
         }
 
+        console.log("Final service data:", serviceData);
+        console.log("Model schema fields:", Object.keys(ServicesModel.schema.paths));
+
         const newService = new ServicesModel(serviceData);
+
+        console.log("Document before saving:", newService.toObject());
+
         const result = await newService.save();
 
         saved = true;
+
+        console.log("Saved document:", result.toObject());
+        console.log("JSON response:", result.toJSON());
 
         res.status(201).json({
             success: true,
@@ -88,6 +111,8 @@ module.exports.processAdd = async function (req, res, next) {
         });
 
     } catch (error) {
+        console.error("Service creation error:", error.message);
+
         if (uploadedImage && !saved) {
             await deleteImage(uploadedImage.public_id);
         }

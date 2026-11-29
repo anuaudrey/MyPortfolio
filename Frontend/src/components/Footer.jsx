@@ -1,3 +1,10 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is a footer component that displays contact information and social media links. It provides users with ways to reach out and connect with the portfolio owner.
+ */
 import { Link } from "react-router-dom";
 import { usePortfolio } from "../data/PortfolioData";
 import github from "../assets/images/github.png";

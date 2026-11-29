@@ -1,3 +1,14 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ *This file contains the controller functions for handling project-related operations in the application. It provides functionality to add, retrieve, update, and delete projects from the database.
+ * The processAdd function creates a new project entry in the database, including handling file uploads for project images.
+ * The getByID function retrieves a specific project by its ID from the database.
+ * The controller uses the ProjectsModel to interact with the database and perform the necessary operations. It handles errors appropriately and returns JSON responses indicating the success or failure of the operations.
+ *
+*/
 const mongoose = require('mongoose');
 const ProjectsModel = require('../models/projects');
 const cloudinary = require('../../config/cloudinary');

@@ -1,3 +1,11 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the visitor chart component for the admin dashboard. It displays analytics data in a visual format, allowing administrators to monitor portfolio traffic and user engagement over time.
+ *
+ */
 import { useEffect } from "react";
 
 import {

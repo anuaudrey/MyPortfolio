@@ -1,3 +1,10 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is a reusable data table component for the admin dashboard. It displays records from a specified resource in a tabular format, with support for searching, adding, editing, and deleting records. The component handles loading states, error messages, and responsive design for both desktop and mobile views. It also integrates with the centralized portfolio data for fetching and managing records.
+ */
 import { useCallback, useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Plus, Search, Pencil, Trash2, X, AlertTriangle, RefreshCw, ImageOff } from "lucide-react";

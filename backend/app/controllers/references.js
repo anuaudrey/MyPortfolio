@@ -1,3 +1,13 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ *This file contains the controller functions for handling references-related operations in the application. It provides functionality to add, list, retrieve, edit, and delete references.
+ * The processAdd function validates the submitted reference data and saves it to the database.
+ * The referencesList function retrieves all references from the database and returns them in a sorted order.
+*/
+
 let ReferencesModel = require('../models/references');
 
 module.exports.processAdd = async function (req, res, next) {

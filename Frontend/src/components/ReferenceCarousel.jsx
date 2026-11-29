@@ -5,13 +5,7 @@
  * Description:
  * This is a reusable reference carousel component that displays a testimonial(reference) from a client or colleague. It includes the person's name, company, position, and their quote. The carousel allows users to navigate through multiple testimonials using previous and next buttons, as well as indicators for each testimonial.
  */
-/*
- * Author: Audrey Anulegeh
- * lastly modified: 3 October 2026
- *
- * Description:
- * This is a reusable technology carousel component that displays a horizontal scrolling list of technologies I work with. Each technology is represented by its icon and name.
- */
+
 import { useState, useEffect } from "react";
 import { usePortfolio } from "../data/PortfolioData";
 

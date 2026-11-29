@@ -1,3 +1,11 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the header component for the admin dashboard. It displays the current page title, a menu button for mobile view, and a profile button that shows the administrator's name and profile picture. The component uses React Router to determine the current page based on the URL path and retrieves profile information from the centralized portfolio data.
+ *
+ */
 import { Menu, ChevronDown } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { usePortfolio } from "../../data/PortfolioData";
@@ -7,7 +15,8 @@ const pageNames = {
   "/admin/users": "Users",
   "/admin/services": "Services",
   "/admin/projects": "Projects",
-  "/admin/references": "References"
+  "/admin/references": "References",
+  "/admin/messages": "Messages"
 };
 
 export default function AdminHeader({

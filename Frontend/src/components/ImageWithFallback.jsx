@@ -1,11 +1,9 @@
 /*
  * Author: Audrey Anulegeh
- * lastly modified: 3 October 2026
+ * lastly modified: November 28 2026
  *
  * Description:
- * This is a reusable image component that displays an image with a fallback placeholder in case the image fails to load or is unavailable.
- * It accepts the image source, alternative text, and additional CSS classes as props.
- * The component is designed to be responsive and visually consistent with the overall portfolio design.
+ * This is a reusable image component that displays an image with a fallback option. If the image fails to load or if no source is provided, it shows a placeholder with a gradient background and a message indicating that the image is unavailable. The component also supports lazy loading for better performance.
  */
 
 import { useState } from "react";

@@ -1,3 +1,13 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ *This file contains the controller functions for handling users-related operations in the application. It provides functionality to add, list, retrieve, edit, and delete users.
+ * The processAdd function validates the submitted user data and saves it to the database.
+ * The usersList function retrieves all users from the database and returns them in a sorted order.
+*/
+
 let UsersModel = require('../models/users');
 
 module.exports.processAdd = async function (req, res, next) {

@@ -1,4 +1,11 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the admin users page component that allows administrators to manage user accounts for their portfolio. It provides functionality for adding, editing, and deleting user entries, as well as viewing user details. The component fetches data from the admin API and handles errors gracefully.
 
+*/
 import DataTable from "../../components/admin/DataTable";
 
 const columns = [

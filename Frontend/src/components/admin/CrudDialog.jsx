@@ -1,3 +1,10 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is a reusable CRUD dialog component for the admin dashboard. It provides a form interface for creating, reading, updating, and deleting records. The component supports various field types, including text, textarea, select, date, image, and tags. It handles form state management, validation, and submission, and displays error messages when necessary. The dialog is designed to be responsive and user-friendly.
+ */
 import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, Save, Plus, ImagePlus, Trash2 } from "lucide-react";

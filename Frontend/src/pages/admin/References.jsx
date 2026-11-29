@@ -1,3 +1,12 @@
+
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the admin references page component that allows administrators to manage professional references and testimonials. It provides functionality for adding, editing, and deleting reference entries, as well as viewing reference details. The component fetches data from the admin API and handles errors gracefully.
+
+*/
 import DataTable from "../../components/admin/DataTable";
 
 const columns = [

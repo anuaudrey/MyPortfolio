@@ -1,3 +1,10 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is a visitor tracking component that monitors user activity on the website. It generates unique visitor and session IDs, and tracks navigation events for analytics purposes.
+ */
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import { adminApi } from "../services/adminApi";

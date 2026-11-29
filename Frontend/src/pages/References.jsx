@@ -1,3 +1,11 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the references page component that displays testimonials from clients and colleagues. It fetches reference data from the portfolio API and handles loading states and errors gracefully. The component uses reusable components such as PageTransition, SectionHeading, and ReferenceCard to create a visually appealing and responsive layout.
+ */
+
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
 import ReferenceCard from "../components/ReferenceCard";

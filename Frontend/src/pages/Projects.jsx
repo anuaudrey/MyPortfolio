@@ -1,10 +1,10 @@
 /*
  * Author: Audrey Anulegeh
- * lastly modified: 3 October 2026
+ * lastly modified: November 28 2026
  *
  * Description:
- * This is the Projects page of the portfolio website. It showcases a collection of projects that i have worked on, providing details such as the project title, description, role, outcome, image, completion date, and technologies used. The page utilizes reusable components like PageTransition, SectionHeading, and ProjectCard to create a visually appealing and responsive layout.  
- */
+*This is the projects page component that displays a list of portfolio projects. It fetches project data from the portfolio API and handles loading states and errors gracefully. The component uses reusable components such as PageTransition, SectionHeading, and ProjectCard to create a visually appealing and responsive layout.
+*/
 import PageTransition from "../components/PageTransition";
 import SectionHeading from "../components/SectionHeading";
 import ProjectCard from "../components/ProjectCard";

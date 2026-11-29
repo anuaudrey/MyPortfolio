@@ -25,6 +25,7 @@ import AdminProjects from "./pages/admin/Projects";
 import AdminReferences from "./pages/admin/References";
 import VisitorTracker from "./components/VisitorTracker"; 
 import {PortfolioProvider} from "./data/PortfolioData";
+import AdminMessages from "./pages/admin/Messages";
 function PublicLayout() {
   return (
     <div className="min-h-screen bg-[#f7f4f0] text-[#292624] flex flex-col">
@@ -65,6 +66,7 @@ function App() {
           <Route path="services" element={<AdminServices />} />
           <Route path="projects" element={<AdminProjects />} />
           <Route path="references" element={<AdminReferences />} />
+          <Route path="messages" element={<AdminMessages />} />
         </Route>
 
       </Routes>

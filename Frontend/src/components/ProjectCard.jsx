@@ -1,3 +1,11 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is a reusable project card component that displays information about a project, including its title, description, role, outcome, image, completion date, and technologies used. The component is designed to be visually appealing and responsive, providing a consistent layout for showcasing projects in a portfolio.
+*  
+*/
 import ImageWithFallback from "./ImageWithFallback";
 
 function formatCompletionDate(value) {

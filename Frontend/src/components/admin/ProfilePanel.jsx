@@ -1,3 +1,11 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the profile panel component for the admin dashboard. It provides a form interface for viewing and editing the administrator's profile information. The component handles form state management, validation, and submission, and displays error messages when necessary. The panel is designed to be responsive and user-friendly.
+ *
+ */
 import { useState, useEffect } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 
@@ -938,12 +946,6 @@ export default function ProfilePanel({
 
 
             <div className="border-t border-pink-200 bg-white px-4 py-4 sm:px-6">
-
-              <p className="mb-3 text-xs text-[#986476]">
-                Profile changes are saved to the database.
-                Pictures and resumes are uploaded to cloud storage
-                when you click Save Changes.
-              </p>
 
               <div className="flex justify-end gap-3">
 

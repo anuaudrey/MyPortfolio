@@ -1,4 +1,11 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the admin dashboard page component that provides an overview of the portfolio management sections. It displays summary cards for users, services, projects, and references, along with visitor analytics and quick management links. The component fetches data from the admin API and handles errors gracefully.
 
+*/
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 

@@ -1,3 +1,12 @@
+/*
+ * Author: Audrey Anulegeh
+ * lastly modified: November 28 2026
+ *
+ * Description:
+ * This is the admin API service module that provides functions for interacting with the backend API. It includes methods for performing CRUD operations on various resources, tracking visitor analytics, and managing messages. The module handles request preparation, response parsing, and error handling to ensure smooth communication with the server.
+
+*/
+
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 function prepareBody(data) {
@@ -83,5 +92,34 @@ export const adminApi = {
       signal,
       cache: "no-store"
     });
+  },
+
+  sendMessage(data) {
+    return request("/api/messages", {
+        method: "POST",
+        body: JSON.stringify(data)
+    });
+  },
+
+  getMessages(key) {
+      return request("/api/messages", {
+          cache: "no-store",
+          headers: { "X-Message-Admin-Key": key }
+      });
+  },
+
+  updateMessageStatus(id, status, key) {
+      return request(`/api/messages/${id}`, {
+          method: "PUT",
+          headers: { "X-Message-Admin-Key": key },
+          body: JSON.stringify({ status })
+      });
+  },
+
+  deleteMessage(id, key) {
+      return request(`/api/messages/${id}`, {
+          method: "DELETE",
+          headers: { "X-Message-Admin-Key": key }
+      });
   }
 };
