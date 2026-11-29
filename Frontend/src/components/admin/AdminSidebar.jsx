@@ -49,7 +49,7 @@ const menuItems = [
     path: "/admin/references",
     icon: Bookmark
   },
-  { label: "Messages", path: "/admin/messages", icon: Mail }
+  { name: "Messages", path: "/admin/messages", icon: Mail }
 ];
 
 export default function AdminSidebar({
