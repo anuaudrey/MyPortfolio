@@ -1,0 +1,147 @@
+{
+    "title": "SignIn",
+    "selectorAttribute": "data-test",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 966,
+            "height": 825,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://myportfolio-audreyanulegeh.onrender.com/login",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://myportfolio-audreyanulegeh.onrender.com/login",
+                    "title": "frontend"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ],
+                [
+                    "aria/Email address"
+                ]
+            ],
+            "offsetY": 33.399993896484375,
+            "offsetX": 175
+        },
+        {
+            "type": "change",
+            "value": "anul@gmail.com",
+            "selectors": [
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ],
+                [
+                    "aria/Email address"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#password"
+                ],
+                [
+                    "xpath///*[@id=\"password\"]"
+                ],
+                [
+                    "pierce/#password"
+                ],
+                [
+                    "aria/Password"
+                ]
+            ],
+            "offsetY": 29.79998779296875,
+            "offsetX": 131
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#password"
+                ],
+                [
+                    "xpath///*[@id=\"password\"]"
+                ],
+                [
+                    "pierce/#password"
+                ],
+                [
+                    "aria/Password"
+                ]
+            ],
+            "offsetY": 29.79998779296875,
+            "offsetX": 131
+        },
+        {
+            "type": "change",
+            "value": "qwertyui",
+            "selectors": [
+                [
+                    "#password"
+                ],
+                [
+                    "xpath///*[@id=\"password\"]"
+                ],
+                [
+                    "pierce/#password"
+                ],
+                [
+                    "aria/Password"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "form > button"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/main/div/div[2]/div/div/form/button"
+                ],
+                [
+                    "pierce/form > button"
+                ],
+                [
+                    "aria/Sign In"
+                ],
+                [
+                    "text/Sign In"
+                ]
+            ],
+            "offsetY": 28,
+            "offsetX": 163.79998779296875
+        }
+    ]
+}

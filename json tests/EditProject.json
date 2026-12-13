@@ -1,0 +1,105 @@
+{
+    "title": "EditProject",
+    "selectorAttribute": "data-test",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 966,
+            "height": 825,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://myportfolio-audreyanulegeh.onrender.com/admin/projects",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://myportfolio-audreyanulegeh.onrender.com/admin/projects",
+                    "title": "frontend"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "tr:nth-of-type(4) button.btn-outline"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div[2]/main/div/section/div[2]/table/tbody/tr[4]/td[8]/div/button[1]"
+                ],
+                [
+                    "pierce/tr:nth-of-type(4) button.btn-outline"
+                ]
+            ],
+            "offsetY": 27,
+            "offsetX": 38.48748779296875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "div:nth-of-type(7) > div > label"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_r_3e_\"]/form/div[7]/div/label"
+                ],
+                [
+                    "pierce/div:nth-of-type(7) > div > label"
+                ],
+                [
+                    "text/Click to upload an imageJPG,"
+                ]
+            ],
+            "offsetY": 101.71875,
+            "offsetX": 213.19998168945312
+        },
+        {
+            "type": "change",
+            "value": "C:\\fakepath\\134412188084251103.jpg",
+            "selectors": [
+                [
+                    "#crud-image"
+                ],
+                [
+                    "xpath///*[@id=\"crud-image\"]"
+                ],
+                [
+                    "pierce/#crud-image"
+                ],
+                [
+                    "aria/Project Image Click to upload an image JPG, PNG or WebP. Maximum 5 MB.: 134412188084251103.jpg"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "form > div.flex > button.btn-pink"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_r_3e_\"]/form/div[8]/button[2]"
+                ],
+                [
+                    "pierce/form > div.flex > button.btn-pink"
+                ],
+                [
+                    "aria/Save Changes"
+                ],
+                [
+                    "text/Save Changes"
+                ]
+            ],
+            "offsetY": 21.51873779296875,
+            "offsetX": 92.11248779296875
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+describe("AddProject", () => {
+  it("tests AddProject", () => {
+    cy.viewport(966, 825);
+    cy.visit("https://myportfolio-audreyanulegeh.onrender.com/admin");
+    cy.get("header > div svg").click();
+    cy.get("#radix-_r_2_ a:nth-of-type(4) > span").click();
+    cy.get("main > div > div > button").click();
+    cy.get("#crud-title").click();
+    cy.get("#crud-title").type("M");
+    cy.get("#crud-title").type("My ");
+    cy.get("#crud-title").type("My P");
+    cy.get("#crud-title").type("My Portfolio");
+    cy.get("#crud-description").click();
+    cy.get("#crud-description").type("I");
+    cy.get("#crud-description").type("I deleveloped a fullstack ");
+    cy.get("#crud-description").type("I deleveloped a fullstack MERN ");
+    cy.get("#crud-description").type("I deleveloped a fullstack MERN portfolio ");
+    cy.get("#crud-description").type("I deleveloped a fullstack MERN portfolio P");
+    cy.get("#crud-description").type("I deleveloped a fullstack MERN portfolio Project");
+    cy.get("#crud-completion").click();
+    cy.get("#crud-completion").type("2026-12-12");
+    cy.get("#crud-role").click();
+    cy.get("#crud-role").type("F");
+    cy.get("#crud-role").type("Full stack developoer");
+    cy.get("#crud-role").click();
+    cy.get("#crud-role").type("Full stack developer");
+    cy.get("#crud-outcome").rightclick();
+    cy.get("#crud-outcome").rightclick();
+    cy.get("#crud-role").type("Full stack developoer");
+    cy.get("#crud-role").type("Full stack developollstack portfolio er");
+    cy.get("#crud-role").click();
+    cy.get("#crud-role").type("Full stack er");
+    cy.get("#crud-role").click();
+    cy.get("#crud-role").type("Full stack ");
+    cy.get("#crud-outcome").click();
+    cy.get("#crud-outcome").type("P");
+    cy.get("#crud-outcome").type("Portfolio");
+    cy.get("#crud-technologies").click();
+    cy.get("#crud-technologies").type("MERN");
+    cy.get("form > div.flex > button.btn-pink").click();
+  });
+});
+//# recorderSourceMap=BCBDBEBFBGBHBIAIAIBJAJAJBKAKAKBLALALBMBNANANBOAOAOBPAPAPBQAQAQBRARARBSASASBTBUBVBWAWAWBXAXAXBYBZBaBbBcBdAdBeBfBgBBhBBiBBjBAjBAjBBkBAkBAkBBlBBmBAmBAmBBnBB

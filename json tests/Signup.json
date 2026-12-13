@@ -1,0 +1,332 @@
+{
+    "title": "Signup",
+    "selectorAttribute": "data-test",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 966,
+            "height": 769,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://myportfolio-audreyanulegeh.onrender.com/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://myportfolio-audreyanulegeh.onrender.com/",
+                    "title": "frontend"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "header button"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/header/div/button"
+                ],
+                [
+                    "pierce/header button"
+                ],
+                [
+                    "aria/Toggle navigation menu"
+                ]
+            ],
+            "offsetY": 21,
+            "offsetX": 14.5999755859375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "header div > div > a"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/header/nav/div/div/a"
+                ],
+                [
+                    "pierce/header div > div > a"
+                ],
+                [
+                    "aria/Sign In"
+                ]
+            ],
+            "offsetY": 15.399993896484375,
+            "offsetX": 521
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "div.flex > div a"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/main/div/div[2]/div/div/div[2]/p/a"
+                ],
+                [
+                    "pierce/div.flex > div a"
+                ],
+                [
+                    "aria/Create an account"
+                ],
+                [
+                    "text/Create an account"
+                ]
+            ],
+            "offsetY": 1.5999755859375,
+            "offsetX": 81.19998168945312
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#firstname"
+                ],
+                [
+                    "xpath///*[@id=\"firstname\"]"
+                ],
+                [
+                    "pierce/#firstname"
+                ],
+                [
+                    "aria/First name"
+                ]
+            ],
+            "offsetY": 27.199981689453125,
+            "offsetX": 75,
+            "button": "secondary"
+        },
+        {
+            "type": "change",
+            "value": "audrey",
+            "selectors": [
+                [
+                    "#firstname"
+                ],
+                [
+                    "xpath///*[@id=\"firstname\"]"
+                ],
+                [
+                    "pierce/#firstname"
+                ],
+                [
+                    "aria/First name"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#lastname"
+                ],
+                [
+                    "xpath///*[@id=\"lastname\"]"
+                ],
+                [
+                    "pierce/#lastname"
+                ],
+                [
+                    "aria/Last name"
+                ]
+            ],
+            "offsetY": 21.199981689453125,
+            "offsetX": 19
+        },
+        {
+            "type": "change",
+            "value": "Anu",
+            "selectors": [
+                [
+                    "#lastname"
+                ],
+                [
+                    "xpath///*[@id=\"lastname\"]"
+                ],
+                [
+                    "pierce/#lastname"
+                ],
+                [
+                    "aria/Last name"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ],
+                [
+                    "aria/Email address"
+                ]
+            ],
+            "offsetY": 21.5999755859375,
+            "offsetX": 169
+        },
+        {
+            "type": "change",
+            "value": "audre@",
+            "selectors": [
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ],
+                [
+                    "aria/Email address"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyUp",
+            "key": "2",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "audre@gmail.com",
+            "selectors": [
+                [
+                    "#email"
+                ],
+                [
+                    "xpath///*[@id=\"email\"]"
+                ],
+                [
+                    "pierce/#email"
+                ],
+                [
+                    "aria/Email address"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#password"
+                ],
+                [
+                    "xpath///*[@id=\"password\"]"
+                ],
+                [
+                    "pierce/#password"
+                ],
+                [
+                    "aria/Password"
+                ]
+            ],
+            "offsetY": 32.39996337890625,
+            "offsetX": 114
+        },
+        {
+            "type": "change",
+            "value": "qwertyui",
+            "selectors": [
+                [
+                    "#password"
+                ],
+                [
+                    "xpath///*[@id=\"password\"]"
+                ],
+                [
+                    "pierce/#password"
+                ],
+                [
+                    "aria/Password"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#confirmPassword"
+                ],
+                [
+                    "xpath///*[@id=\"confirmPassword\"]"
+                ],
+                [
+                    "pierce/#confirmPassword"
+                ],
+                [
+                    "aria/Confirm password"
+                ]
+            ],
+            "offsetY": 13.79998779296875,
+            "offsetX": 117
+        },
+        {
+            "type": "change",
+            "value": "qwertyui",
+            "selectors": [
+                [
+                    "#confirmPassword"
+                ],
+                [
+                    "xpath///*[@id=\"confirmPassword\"]"
+                ],
+                [
+                    "pierce/#confirmPassword"
+                ],
+                [
+                    "aria/Confirm password"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "form > button"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/main/div/div[2]/div/div/form/button"
+                ],
+                [
+                    "pierce/form > button"
+                ],
+                [
+                    "aria/Create Account"
+                ],
+                [
+                    "text/Create Account"
+                ]
+            ],
+            "offsetY": 31.20001220703125,
+            "offsetX": 195.79998779296875
+        }
+    ]
+}

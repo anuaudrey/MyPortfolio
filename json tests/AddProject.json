@@ -1,0 +1,893 @@
+{
+    "title": "AddProject",
+    "selectorAttribute": "data-test",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 966,
+            "height": 825,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://myportfolio-audreyanulegeh.onrender.com/admin",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://myportfolio-audreyanulegeh.onrender.com/admin",
+                    "title": "frontend"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "header > div svg"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div[2]/header/div/button/svg"
+                ],
+                [
+                    "pierce/header > div svg"
+                ]
+            ],
+            "offsetY": 17.399999618530273,
+            "offsetX": 22
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#radix-_r_2_ a:nth-of-type(4) > span"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_r_2_\"]/div/aside/div[1]/nav/a[4]/span"
+                ],
+                [
+                    "pierce/#radix-_r_2_ a:nth-of-type(4) > span"
+                ],
+                [
+                    "aria/Projects[role=\"link\"]",
+                    "aria/[role=\"generic\"]"
+                ]
+            ],
+            "offsetY": 8.199981689453125,
+            "offsetX": 43
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "main > div > div > button"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div[2]/main/div/div/button"
+                ],
+                [
+                    "pierce/main > div > div > button"
+                ],
+                [
+                    "aria/Add Project"
+                ],
+                [
+                    "text/Add Project"
+                ]
+            ],
+            "offsetY": 19.5,
+            "offsetX": 65.17498779296875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-title"
+                ],
+                [
+                    "xpath///*[@id=\"crud-title\"]"
+                ],
+                [
+                    "pierce/#crud-title"
+                ],
+                [
+                    "aria/Project Title*"
+                ]
+            ],
+            "offsetY": 39.91874694824219,
+            "offsetX": 253.19998168945312
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "M",
+            "selectors": [
+                [
+                    "#crud-title"
+                ],
+                [
+                    "xpath///*[@id=\"crud-title\"]"
+                ],
+                [
+                    "pierce/#crud-title"
+                ],
+                [
+                    "aria/Project Title*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "My ",
+            "selectors": [
+                [
+                    "#crud-title"
+                ],
+                [
+                    "xpath///*[@id=\"crud-title\"]"
+                ],
+                [
+                    "pierce/#crud-title"
+                ],
+                [
+                    "aria/Project Title*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "My P",
+            "selectors": [
+                [
+                    "#crud-title"
+                ],
+                [
+                    "xpath///*[@id=\"crud-title\"]"
+                ],
+                [
+                    "pierce/#crud-title"
+                ],
+                [
+                    "aria/Project Title*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "My Portfolio",
+            "selectors": [
+                [
+                    "#crud-title"
+                ],
+                [
+                    "xpath///*[@id=\"crud-title\"]"
+                ],
+                [
+                    "pierce/#crud-title"
+                ],
+                [
+                    "aria/Project Title*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-description"
+                ],
+                [
+                    "xpath///*[@id=\"crud-description\"]"
+                ],
+                [
+                    "pierce/#crud-description"
+                ],
+                [
+                    "aria/Description*"
+                ]
+            ],
+            "offsetY": 34.318756103515625,
+            "offsetX": 167.19998168945312
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "I",
+            "selectors": [
+                [
+                    "#crud-description"
+                ],
+                [
+                    "xpath///*[@id=\"crud-description\"]"
+                ],
+                [
+                    "pierce/#crud-description"
+                ],
+                [
+                    "aria/Description*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "I deleveloped a fullstack ",
+            "selectors": [
+                [
+                    "#crud-description"
+                ],
+                [
+                    "xpath///*[@id=\"crud-description\"]"
+                ],
+                [
+                    "pierce/#crud-description"
+                ],
+                [
+                    "aria/Description*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "I deleveloped a fullstack MERN ",
+            "selectors": [
+                [
+                    "#crud-description"
+                ],
+                [
+                    "xpath///*[@id=\"crud-description\"]"
+                ],
+                [
+                    "pierce/#crud-description"
+                ],
+                [
+                    "aria/Description*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "I deleveloped a fullstack MERN portfolio ",
+            "selectors": [
+                [
+                    "#crud-description"
+                ],
+                [
+                    "xpath///*[@id=\"crud-description\"]"
+                ],
+                [
+                    "pierce/#crud-description"
+                ],
+                [
+                    "aria/Description*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "I deleveloped a fullstack MERN portfolio P",
+            "selectors": [
+                [
+                    "#crud-description"
+                ],
+                [
+                    "xpath///*[@id=\"crud-description\"]"
+                ],
+                [
+                    "pierce/#crud-description"
+                ],
+                [
+                    "aria/Description*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "I deleveloped a fullstack MERN portfolio Project",
+            "selectors": [
+                [
+                    "#crud-description"
+                ],
+                [
+                    "xpath///*[@id=\"crud-description\"]"
+                ],
+                [
+                    "pierce/#crud-description"
+                ],
+                [
+                    "aria/Description*"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-completion"
+                ],
+                [
+                    "xpath///*[@id=\"crud-completion\"]"
+                ],
+                [
+                    "pierce/#crud-completion"
+                ],
+                [
+                    "aria/Completion Date"
+                ]
+            ],
+            "offsetY": 13.318756103515625,
+            "offsetX": 418.1999816894531
+        },
+        {
+            "type": "change",
+            "value": "2026-12-12",
+            "selectors": [
+                [
+                    "#crud-completion"
+                ],
+                [
+                    "xpath///*[@id=\"crud-completion\"]"
+                ],
+                [
+                    "pierce/#crud-completion"
+                ],
+                [
+                    "aria/Completion Date"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "offsetY": 27.71875,
+            "offsetX": 251.19998168945312
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "F",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "Full stack developoer",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "offsetY": 24.71875,
+            "offsetX": 137.19998168945312
+        },
+        {
+            "type": "change",
+            "value": "Full stack developer",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-outcome"
+                ],
+                [
+                    "xpath///*[@id=\"crud-outcome\"]"
+                ],
+                [
+                    "pierce/#crud-outcome"
+                ],
+                [
+                    "aria/Outcome"
+                ]
+            ],
+            "offsetY": 35.11871337890625,
+            "offsetX": 124.19998168945312,
+            "button": "secondary"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-outcome"
+                ],
+                [
+                    "xpath///*[@id=\"crud-outcome\"]"
+                ],
+                [
+                    "pierce/#crud-outcome"
+                ],
+                [
+                    "aria/Outcome"
+                ]
+            ],
+            "offsetY": 37.11871337890625,
+            "offsetX": 97.19998168945312,
+            "button": "secondary"
+        },
+        {
+            "type": "change",
+            "value": "Full stack developoer",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyUp",
+            "key": "u",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "Full stack developollstack portfolio er",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ],
+                [
+                    "text/Full stack developollstack"
+                ]
+            ],
+            "offsetY": 30.71875,
+            "offsetX": 78.19998168945312,
+            "duration": 1332.8999999761581
+        },
+        {
+            "type": "change",
+            "value": "Full stack er",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ],
+                [
+                    "text/Full stack developollstack"
+                ]
+            ],
+            "offsetY": 23.71875,
+            "offsetX": 116.19998168945312
+        },
+        {
+            "type": "change",
+            "value": "Full stack ",
+            "selectors": [
+                [
+                    "#crud-role"
+                ],
+                [
+                    "xpath///*[@id=\"crud-role\"]"
+                ],
+                [
+                    "pierce/#crud-role"
+                ],
+                [
+                    "aria/My Role"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-outcome"
+                ],
+                [
+                    "xpath///*[@id=\"crud-outcome\"]"
+                ],
+                [
+                    "pierce/#crud-outcome"
+                ],
+                [
+                    "aria/Outcome"
+                ]
+            ],
+            "offsetY": 50.11871337890625,
+            "offsetX": 131.19998168945312
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "P",
+            "selectors": [
+                [
+                    "#crud-outcome"
+                ],
+                [
+                    "xpath///*[@id=\"crud-outcome\"]"
+                ],
+                [
+                    "pierce/#crud-outcome"
+                ],
+                [
+                    "aria/Outcome"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "Portfolio",
+            "selectors": [
+                [
+                    "#crud-outcome"
+                ],
+                [
+                    "xpath///*[@id=\"crud-outcome\"]"
+                ],
+                [
+                    "pierce/#crud-outcome"
+                ],
+                [
+                    "aria/Outcome"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#crud-technologies"
+                ],
+                [
+                    "xpath///*[@id=\"crud-technologies\"]"
+                ],
+                [
+                    "pierce/#crud-technologies"
+                ],
+                [
+                    "aria/Technologies"
+                ]
+            ],
+            "offsetY": 23.918731689453125,
+            "offsetX": 277.1999816894531
+        },
+        {
+            "type": "keyDown",
+            "target": "main",
+            "key": "CapsLock"
+        },
+        {
+            "type": "keyUp",
+            "key": "CapsLock",
+            "target": "main"
+        },
+        {
+            "type": "change",
+            "value": "MERN",
+            "selectors": [
+                [
+                    "#crud-technologies"
+                ],
+                [
+                    "xpath///*[@id=\"crud-technologies\"]"
+                ],
+                [
+                    "pierce/#crud-technologies"
+                ],
+                [
+                    "aria/Technologies"
+                ]
+            ],
+            "target": "main"
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "form > div.flex > button.btn-pink"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_r_3e_\"]/form/div[8]/button[2]"
+                ],
+                [
+                    "pierce/form > div.flex > button.btn-pink"
+                ],
+                [
+                    "aria/Save Changes"
+                ],
+                [
+                    "text/Save Changes"
+                ]
+            ],
+            "offsetY": 17.3187255859375,
+            "offsetX": 61.11248779296875
+        }
+    ]
+}

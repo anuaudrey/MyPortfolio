@@ -1,0 +1,83 @@
+{
+    "title": "SignOut",
+    "selectorAttribute": "data-test",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 966,
+            "height": 825,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://myportfolio-audreyanulegeh.onrender.com/admin/projects",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://myportfolio-audreyanulegeh.onrender.com/admin/projects",
+                    "title": "frontend"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "header > div svg"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div[2]/header/div/button/svg"
+                ],
+                [
+                    "pierce/header > div svg"
+                ]
+            ],
+            "offsetY": 5.399999618530273,
+            "offsetX": 16
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "#radix-_r_2_ button.text-red-600"
+                ],
+                [
+                    "xpath///*[@id=\"radix-_r_2_\"]/div/aside/div[2]/div[2]/button[2]"
+                ],
+                [
+                    "pierce/#radix-_r_2_ button.text-red-600"
+                ],
+                [
+                    "aria/Logout"
+                ]
+            ],
+            "offsetY": 42.39996337890625,
+            "offsetX": 58
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "header button"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/header/div/button"
+                ],
+                [
+                    "pierce/header button"
+                ],
+                [
+                    "aria/Toggle navigation menu"
+                ]
+            ],
+            "offsetY": 9,
+            "offsetX": 21.5999755859375
+        }
+    ]
+}
