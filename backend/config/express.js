@@ -12,7 +12,7 @@ var usersRouter = require('../app/routers/users');
 var profileRouter = require('../app/routers/profile');
 var analyticsRouter = require('../app/routers/analytics');
 const messagesRouter = require('../app/routers/messages');
-// Config Express
+const authRouter = require('../app/routers/auth');
 const app = express();
 app.use(cors());
 app.use(logger('dev'));
@@ -28,6 +28,7 @@ app.use('/api/users', usersRouter);
 app.use('/api/profile', profileRouter);
 app.use('/api/analytics', analyticsRouter);
 app.use('/api/messages', messagesRouter);
+app.use('/api/auth', authRouter);
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));

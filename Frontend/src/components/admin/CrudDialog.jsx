@@ -4,10 +4,9 @@
  *
  * Description:
  * This is a reusable CRUD dialog component for the admin dashboard. It provides a form interface for creating, reading, updating, and deleting records. The component supports various field types, including text, textarea, select, date, image, and tags. It handles form state management, validation, and submission, and displays error messages when necessary. The dialog is designed to be responsive and user-friendly.
- */
-import { useEffect, useState } from "react";
+ */import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { X, Save, Plus, ImagePlus, Trash2 } from "lucide-react";
+import { X, Save, Plus, ImagePlus, Trash2, Eye, EyeOff, LockKeyhole } from "lucide-react";
 
 function formatInputDate(value) {
   if (!value) return "";
@@ -27,6 +26,31 @@ function normalizeTags(value) {
   }
 
   return [];
+}
+
+function isFieldRequired(field, isEditing, formData) {
+  return Boolean(field.required || (!isEditing && field.requiredOnCreate) || (field.confirmWith && formData[field.confirmWith]));
+}
+
+function getFieldLabel(field, isEditing) {
+  if (isEditing && field.name === "password") return "New Password";
+  if (isEditing && field.name === "confirmPassword") return "Confirm New Password";
+
+  return field.label;
+}
+
+function PasswordField({ field, value, onChange, disabled, required, label }) {
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <div className="relative">
+      <input id={`crud-${field.name}`} name={field.name} type={visible ? "text" : "password"} value={value ?? ""} onChange={onChange} required={required} disabled={disabled} autoComplete={field.autoComplete || "new-password"} className="admin-input admin-password-input" placeholder={`Enter ${label.toLowerCase()}`} />
+
+      <button type="button" onClick={() => setVisible(previous => !previous)} disabled={disabled} aria-label={visible ? `Hide ${label.toLowerCase()}` : `Show ${label.toLowerCase()}`} className="admin-password-toggle">
+        {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+      </button>
+    </div>
+  );
 }
 
 function ImageField({ field, currentImage, file, removed, onChange, onRemove, disabled }) {
@@ -59,27 +83,22 @@ function ImageField({ field, currentImage, file, removed, onChange, onRemove, di
       ) : (
         <label htmlFor={`crud-${field.name}`} className="flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-pink-200 bg-[#fffafb] p-8 cursor-pointer hover:bg-[#fff0f5] transition-colors">
           <ImagePlus size={36} className="text-[#cf5b82]" />
+
           <span className="text-sm font-medium text-[#b9446d]">
             Click to upload an image
           </span>
+
           <span className="text-xs text-gray-500 text-center">
             JPG, PNG or WebP. Maximum 5 MB.
           </span>
         </label>
       )}
 
-      <input
-        id={`crud-${field.name}`}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        disabled={disabled}
-        className="sr-only"
-        onChange={event => {
-          const selectedFile = event.target.files?.[0];
-          if (selectedFile) onChange(selectedFile);
-          event.target.value = "";
-        }}
-      />
+      <input id={`crud-${field.name}`} type="file" accept="image/jpeg,image/png,image/webp" disabled={disabled} className="sr-only" onChange={event => {
+        const selectedFile = event.target.files?.[0];
+        if (selectedFile) onChange(selectedFile);
+        event.target.value = "";
+      }} />
 
       {imageSource && (
         <label htmlFor={`crud-${field.name}`} className="btn-outline inline-flex items-center gap-2 cursor-pointer">
@@ -124,22 +143,12 @@ function TagsField({ field, values, onChange, disabled }) {
   return (
     <div className="space-y-3">
       <div className="flex items-center gap-2">
-        <input
-          id={`crud-${field.name}`}
-          type="text"
-          value={input}
-          disabled={disabled}
-          onChange={event => setInput(event.target.value)}
-          onKeyDown={event => {
-            if (event.key === "Enter" || event.key === ",") {
-              event.preventDefault();
-              addTags();
-            }
-          }}
-          onBlur={addTags}
-          className="admin-input flex-1"
-          placeholder={`Enter ${field.label.toLowerCase()}`}
-        />
+        <input id={`crud-${field.name}`} type="text" value={input} disabled={disabled} onChange={event => setInput(event.target.value)} onKeyDown={event => {
+          if (event.key === "Enter" || event.key === ",") {
+            event.preventDefault();
+            addTags();
+          }
+        }} onBlur={addTags} className="admin-input flex-1" placeholder={`Enter ${field.label.toLowerCase()}`} />
 
         <button type="button" onClick={addTags} disabled={disabled || !input.trim()} aria-label="Add technology" className="btn-pink shrink-0">
           <Plus size={18} />
@@ -171,31 +180,44 @@ export default function CrudDialog({ open, onOpenChange, title, fields, initialD
   const [removedImages, setRemovedImages] = useState({});
   const [localError, setLocalError] = useState("");
 
+  const isEditing = Boolean(initialData);
+  const hasPasswordField = fields.some(field => field.type === "password");
+  const firstPasswordField = fields.find(field => field.type === "password")?.name;
+
   useEffect(() => {
-    if (open) {
-      const values = {};
-
-      fields.forEach(field => {
-        const value = initialData?.[field.name];
-
-        if (field.type === "date") {
-          values[field.name] = formatInputDate(value);
-        } else if (field.type === "tags") {
-          values[field.name] = normalizeTags(value);
-        } else {
-          values[field.name] = value ?? "";
-        }
-      });
-
-      setFormData(values);
+    if (!open) {
+      setFormData({});
       setFiles({});
       setRemovedImages({});
       setLocalError("");
+      return;
     }
+
+    const values = {};
+
+    fields.forEach(field => {
+      const value = initialData?.[field.name];
+
+      if (field.type === "password") {
+        values[field.name] = "";
+      } else if (field.type === "date") {
+        values[field.name] = formatInputDate(value);
+      } else if (field.type === "tags") {
+        values[field.name] = normalizeTags(value);
+      } else {
+        values[field.name] = value ?? "";
+      }
+    });
+
+    setFormData(values);
+    setFiles({});
+    setRemovedImages({});
+    setLocalError("");
   }, [open, initialData, fields]);
 
   function updateField(name, value) {
     setFormData(previous => ({ ...previous, [name]: value }));
+    setLocalError("");
   }
 
   function handleChange(event) {
@@ -218,6 +240,11 @@ export default function CrudDialog({ open, onOpenChange, title, fields, initialD
       return;
     }
 
+    if (file.size === 0) {
+      setLocalError("The selected image is empty.");
+      return;
+    }
+
     setFiles(previous => ({ ...previous, [name]: file }));
     setRemovedImages(previous => ({ ...previous, [name]: false }));
   }
@@ -230,25 +257,73 @@ export default function CrudDialog({ open, onOpenChange, title, fields, initialD
 
   async function handleSubmit(event) {
     event.preventDefault();
+
+    if (saving) return;
+
     setLocalError("");
 
     for (const field of fields) {
-      if (!field.required) continue;
-
       const value = formData[field.name];
+      const required = isFieldRequired(field, isEditing, formData);
+      const label = getFieldLabel(field, isEditing);
+
+      if (field.type === "password") {
+        if (required && !String(value ?? "").trim()) {
+          setLocalError(`${label} is required.`);
+          return;
+        }
+
+        if (field.confirmWith && (value || formData[field.confirmWith])) {
+          if (value !== formData[field.confirmWith]) {
+            setLocalError("Passwords do not match.");
+            return;
+          }
+        }
+
+        if (!field.confirmWith && value) {
+          if (!value.trim()) {
+            setLocalError("Password cannot contain only spaces.");
+            return;
+          }
+
+          if (value.length < (field.minLength || 8)) {
+            setLocalError(`Password must contain at least ${field.minLength || 8} characters.`);
+            return;
+          }
+
+          if (new TextEncoder().encode(value).length > 72) {
+            setLocalError("Password exceeds the maximum allowed length.");
+            return;
+          }
+        }
+
+        continue;
+      }
+
+      if (field.type === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+        setLocalError("Please enter a valid email address.");
+        return;
+      }
+
+      if (field.maxLength && typeof value === "string" && value.length > field.maxLength) {
+        setLocalError(`${label} exceeds the maximum allowed length.`);
+        return;
+      }
+
+      if (!required) continue;
 
       if (field.type === "image") {
         if (!files[field.name] && (!value || removedImages[field.name])) {
-          setLocalError(`${field.label} is required.`);
+          setLocalError(`${label} is required.`);
           return;
         }
       } else if (field.type === "tags") {
         if (!Array.isArray(value) || value.length === 0) {
-          setLocalError(`${field.label} is required.`);
+          setLocalError(`${label} is required.`);
           return;
         }
       } else if (!String(value ?? "").trim()) {
-        setLocalError(`${field.label} is required.`);
+        setLocalError(`${label} is required.`);
         return;
       }
     }
@@ -259,7 +334,11 @@ export default function CrudDialog({ open, onOpenChange, title, fields, initialD
       const payload = new FormData();
 
       fields.forEach(field => {
+        if (field.submit === false) return;
+
         const value = formData[field.name];
+
+        if (field.type === "password" && !value) return;
 
         if (field.type === "image") {
           if (files[field.name]) {
@@ -276,9 +355,26 @@ export default function CrudDialog({ open, onOpenChange, title, fields, initialD
       });
 
       await onSave(payload);
-
     } else {
-      await onSave(formData);
+      const payload = {};
+
+      fields.forEach(field => {
+        if (field.submit === false) return;
+
+        const value = formData[field.name];
+
+        if (field.type === "password" && !value) return;
+
+        if (field.type === "email") {
+          payload[field.name] = String(value ?? "").trim().toLowerCase();
+        } else if (field.name === "firstname" || field.name === "lastname") {
+          payload[field.name] = String(value ?? "").trim();
+        } else {
+          payload[field.name] = value;
+        }
+      });
+
+      await onSave(payload);
     }
   }
 
@@ -288,7 +384,6 @@ export default function CrudDialog({ open, onOpenChange, title, fields, initialD
         <Dialog.Overlay className="fixed inset-0 bg-black/40 z-50" />
 
         <Dialog.Content className="admin-dialog fixed z-[60] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-2xl shadow-xl w-[94vw] max-w-lg max-h-[90dvh] overflow-y-auto">
-
           <div className="sticky top-0 z-10 bg-white border-b border-pink-100 p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <Dialog.Title className="text-2xl font-serif font-bold">
@@ -305,92 +400,84 @@ export default function CrudDialog({ open, onOpenChange, title, fields, initialD
             </Dialog.Description>
           </div>
 
-          <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-5">
-            {fields.map(field => (
-              <div key={field.name}>
-                <label htmlFor={`crud-${field.name}`} className="block text-sm font-medium mb-2">
-                  {field.label}
+          <form onSubmit={handleSubmit} noValidate className={`p-5 sm:p-6 ${hasPasswordField ? "grid grid-cols-1 gap-5 sm:grid-cols-2" : "space-y-5"}`}>
+            {fields.map(field => {
+              const required = isFieldRequired(field, isEditing, formData);
+              const label = getFieldLabel(field, isEditing);
+              const halfWidth = hasPasswordField && ["firstname", "lastname"].includes(field.name);
 
-                  {field.required && (
-                    <span className="text-[#cf5b82] ml-1">*</span>
+              return (
+                <div key={field.name} className={hasPasswordField && !halfWidth ? "sm:col-span-2" : ""}>
+                  {field.name === firstPasswordField && (
+                    <div className="mb-5 border-t border-pink-100 pt-5">
+                      <div className="flex items-center gap-2">
+                        <LockKeyhole size={18} className="text-[#cf5b82]" />
+
+                        <h3 className="font-semibold text-[#35232d]">
+                          Account Security
+                        </h3>
+                      </div>
+
+                      <p className="mt-2 text-xs leading-relaxed text-[#986476]">
+                        {isEditing ? "Leave the password fields blank to keep the existing password." : "Create a secure password for this account."}
+                      </p>
+                    </div>
                   )}
-                </label>
 
-                {field.type === "image" ? (
-                  <ImageField
-                    field={field}
-                    currentImage={formData[field.name]}
-                    file={files[field.name]}
-                    removed={removedImages[field.name]}
-                    onChange={file => handleImageChange(field.name, file)}
-                    onRemove={() => handleRemoveImage(field.name)}
-                    disabled={saving}
-                  />
+                  <label htmlFor={`crud-${field.name}`} className="block text-sm font-medium mb-2">
+                    {label}
 
-                ) : field.type === "tags" ? (
-                  <TagsField
-                    key={`${field.name}-${initialData?.id || initialData?._id || "new"}`}
-                    field={field}
-                    values={formData[field.name] || []}
-                    onChange={value => updateField(field.name, value)}
-                    disabled={saving}
-                  />
+                    {required && (
+                      <span className="text-[#cf5b82] ml-1">*</span>
+                    )}
+                  </label>
 
-                ) : field.type === "textarea" ? (
-                  <textarea
-                    id={`crud-${field.name}`}
-                    name={field.name}
-                    value={formData[field.name] ?? ""}
-                    onChange={handleChange}
-                    required={field.required}
-                    disabled={saving}
-                    rows={4}
-                    className="admin-input"
-                    placeholder={`Enter ${field.label.toLowerCase()}`}
-                  />
+                  {field.type === "password" ? (
+                    <>
+                      <PasswordField key={`${field.name}-${getFieldLabel(field, isEditing)}`} field={field} value={formData[field.name]} onChange={handleChange} disabled={saving} required={required} label={label} />
 
-                ) : field.type === "select" ? (
-                  <select
-                    id={`crud-${field.name}`}
-                    name={field.name}
-                    value={formData[field.name] ?? ""}
-                    onChange={handleChange}
-                    required={field.required}
-                    disabled={saving}
-                    className="admin-input"
-                  >
-                    <option value="">Select an option</option>
+                      {!field.confirmWith && (
+                        <p className="mt-2 text-xs text-[#986476]">
+                          Use at least {field.minLength || 8} characters.
+                        </p>
+                      )}
 
-                    {field.options?.map(option => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
+                      {field.confirmWith && formData[field.name] && (
+                        <p className={`mt-2 text-xs ${formData[field.name] === formData[field.confirmWith] ? "text-green-600" : "text-red-600"}`}>
+                          {formData[field.name] === formData[field.confirmWith] ? "Passwords match." : "Passwords do not match."}
+                        </p>
+                      )}
+                    </>
+                  ) : field.type === "image" ? (
+                    <ImageField field={field} currentImage={formData[field.name]} file={files[field.name]} removed={removedImages[field.name]} onChange={file => handleImageChange(field.name, file)} onRemove={() => handleRemoveImage(field.name)} disabled={saving} />
+                  ) : field.type === "tags" ? (
+                    <TagsField key={`${field.name}-${initialData?.id || initialData?._id || "new"}`} field={field} values={formData[field.name] || []} onChange={value => updateField(field.name, value)} disabled={saving} />
+                  ) : field.type === "textarea" ? (
+                    <textarea id={`crud-${field.name}`} name={field.name} value={formData[field.name] ?? ""} onChange={handleChange} required={required} disabled={saving} rows={4} maxLength={field.maxLength} className="admin-input" placeholder={`Enter ${label.toLowerCase()}`} />
+                  ) : field.type === "select" ? (
+                    <select id={`crud-${field.name}`} name={field.name} value={formData[field.name] ?? ""} onChange={handleChange} required={required} disabled={saving} className="admin-input">
+                      <option value="">Select an option</option>
 
-                ) : (
-                  <input
-                    id={`crud-${field.name}`}
-                    name={field.name}
-                    type={field.type || "text"}
-                    value={formData[field.name] ?? ""}
-                    onChange={handleChange}
-                    required={field.required}
-                    disabled={saving}
-                    className="admin-input"
-                    placeholder={`Enter ${field.label.toLowerCase()}`}
-                  />
-                )}
-              </div>
-            ))}
+                      {field.options?.map(option => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <input id={`crud-${field.name}`} name={field.name} type={field.type || "text"} value={formData[field.name] ?? ""} onChange={handleChange} required={required} disabled={saving} maxLength={field.maxLength} autoComplete={field.autoComplete} className="admin-input" placeholder={`Enter ${label.toLowerCase()}`} />
+                  )}
+                </div>
+              );
+            })}
 
             {(localError || error) && (
-              <div role="alert" className="rounded-lg bg-red-50 border border-red-200 text-red-600 p-3 text-sm">
+              <div role="alert" className="rounded-lg bg-red-50 border border-red-200 text-red-600 p-3 text-sm sm:col-span-2">
                 {localError || error}
               </div>
             )}
 
-            <div className="flex flex-wrap justify-end gap-3 pt-5 border-t border-pink-100">
+            <div className="flex flex-wrap justify-end gap-3 pt-5 border-t border-pink-100 sm:col-span-2">
               <button type="button" className="btn-outline" disabled={saving} onClick={() => onOpenChange(false)}>
                 Cancel
               </button>

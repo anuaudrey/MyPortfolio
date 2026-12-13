@@ -1,26 +1,14 @@
 const express = require('express');
-const router = express.Router();
 const servicesController = require('../controllers/services');
 const { handleServiceUpload } = require('../middlewares/upload');
+const { requireAuth } = require('../middlewares/auth');
 
-function allowServiceWrites(req, res, next) {
-    if (process.env.ENABLE_SERVICE_WRITES !== 'true') {
-        return res.status(403).json({
-            success: false,
-            message: 'Service modifications are currently disabled.'
-        });
-    }
+const router = express.Router();
 
-    next();
-}
-
-router.post('/', allowServiceWrites, handleServiceUpload, servicesController.processAdd);
-
-router.get('/:id', servicesController.getByID);
+router.post('/', requireAuth, handleServiceUpload, servicesController.processAdd);
 router.get('/', servicesController.servicesList);
-
-router.put('/:id', allowServiceWrites, handleServiceUpload, servicesController.processEdit);
-
-router.delete('/:id', allowServiceWrites, servicesController.processDelete);
+router.get('/:id', servicesController.getByID);
+router.put('/:id', requireAuth, handleServiceUpload, servicesController.processEdit);
+router.delete('/:id', requireAuth, servicesController.processDelete);
 
 module.exports = router;

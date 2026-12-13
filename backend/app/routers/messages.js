@@ -1,7 +1,7 @@
 const express = require('express');
-const crypto = require('crypto');
 const { rateLimit } = require('express-rate-limit');
 const messagesController = require('../controllers/messages');
+const { requireAuth } = require('../middlewares/auth');
 
 const router = express.Router();
 
@@ -27,34 +27,10 @@ const adminLimiter = rateLimit({
     }
 });
 
-function requireMessageAccess(req, res, next) {
-    const expectedKey = process.env.MESSAGE_ADMIN_KEY;
-    const providedKey = req.get('X-Message-Admin-Key') || '';
-
-    if (process.env.ENABLE_MESSAGE_ADMIN !== 'true' || !expectedKey) {
-        return res.status(403).json({
-            success: false,
-            message: 'Message administration is currently disabled.'
-        });
-    }
-
-    const expectedBuffer = Buffer.from(expectedKey);
-    const providedBuffer = Buffer.from(providedKey);
-
-    if (expectedBuffer.length !== providedBuffer.length || !crypto.timingSafeEqual(expectedBuffer, providedBuffer)) {
-        return res.status(401).json({
-            success: false,
-            message: 'Unauthorized message access.'
-        });
-    }
-
-    next();
-}
-
 router.post('/', contactLimiter, messagesController.processAdd);
-router.get('/', adminLimiter, requireMessageAccess, messagesController.list);
-router.get('/:id', adminLimiter, requireMessageAccess, messagesController.getByID);
-router.put('/:id', adminLimiter, requireMessageAccess, messagesController.processEdit);
-router.delete('/:id', adminLimiter, requireMessageAccess, messagesController.processDelete);
+router.get('/', adminLimiter, requireAuth, messagesController.list);
+router.get('/:id', adminLimiter, requireAuth, messagesController.getByID);
+router.put('/:id', adminLimiter, requireAuth, messagesController.processEdit);
+router.delete('/:id', adminLimiter, requireAuth, messagesController.processDelete);
 
 module.exports = router;

@@ -71,11 +71,11 @@ export default function AdminSidebar({
     <aside
       className={`
         admin-sidebar
-        h-full flex flex-col
+        flex flex-col
+        min-h-dvh
         bg-gradient-to-b
         from-[#fff0f5] to-[#fce3eb]
         border-r border-pink-200
-        overflow-y-auto overflow-x-hidden
         transition-[width] duration-300 ease-in-out
         ${showLabels ? "w-64" : "w-20"}
       `}
@@ -130,11 +130,6 @@ export default function AdminSidebar({
 
         <div className="border-b border-pink-200 mb-5" />
 
-        {showLabels && (
-          <p className="text-xs uppercase tracking-widest text-[#986476] mb-4 px-3">
-            Management
-          </p>
-        )}
 
         {/* Navigation links */}
 

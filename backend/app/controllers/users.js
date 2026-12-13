@@ -1,111 +1,187 @@
-/*
- * Author: Audrey Anulegeh
- * lastly modified: November 28 2026
- *
- * Description:
- *This file contains the controller functions for handling users-related operations in the application. It provides functionality to add, list, retrieve, edit, and delete users.
- * The processAdd function validates the submitted user data and saves it to the database.
- * The usersList function retrieves all users from the database and returns them in a sorted order.
-*/
+const mongoose = require('mongoose');
+const UsersModel = require('../models/users');
+const createError = require('http-errors');
 
-let UsersModel = require('../models/users');
+function validatePassword(password) {
+    if (typeof password !== 'string' || !password.trim() || password.length < 8 || Buffer.byteLength(password, 'utf8') > 72) {
+        throw createError(400, 'Password must contain at least 8 characters and must not exceed 72 bytes.');
+    }
+}
+
+function handleUserError(error, next) {
+    if (error.code === 11000) {
+        return next(createError(409, 'An account with this email already exists.'));
+    }
+
+    if (error.name === 'ValidationError') {
+        const message = Object.values(error.errors).map(item => item.path === 'password' ? 'Invalid password.' : item.message).join(' ');
+        return next(createError(400, message));
+    }
+
+    if (error.name === 'VersionError') {
+        return next(createError(409, 'This account was modified by another request. Please try again.'));
+    }
+
+    next(error);
+}
 
 module.exports.processAdd = async function (req, res, next) {
     try {
-        let newUser = UsersModel(req.body);
+        const { firstname, lastname, email, password } = req.body || {};
 
-        let result = await UsersModel.create(newUser);
-        console.log(result);
+        if ([firstname, lastname, email].some(value => typeof value !== 'string' || !value.trim())) {
+            throw createError(400, 'First name, last name and email are required.');
+        }
 
-        res.json(
-            {
-                success: true,
-                message: "User added successfully.",
-                data: result
-            }
-        );
+        validatePassword(password);
 
+        const normalizedEmail = email.trim().toLowerCase();
+        const existingUser = await UsersModel.findOne({ email: normalizedEmail });
+
+        if (existingUser) {
+            throw createError(409, 'An account with this email already exists.');
+        }
+
+        const newUser = new UsersModel({
+            firstname: firstname.trim(),
+            lastname: lastname.trim(),
+            email: normalizedEmail,
+            password
+        });
+
+        const result = await newUser.save();
+
+        res.status(201).json({
+            success: true,
+            message: 'User added successfully.',
+            data: result.toJSON()
+        });
+    } catch (error) {
+        handleUserError(error, next);
+    }
+};
+
+module.exports.getByID = async function (req, res, next) {
+    try {
+        const userId = req.params.id;
+
+        if (!mongoose.isValidObjectId(userId)) {
+            throw createError(400, 'Invalid user ID.');
+        }
+
+        const user = await UsersModel.findById(userId);
+
+        if (!user) {
+            throw createError(404, 'User not found.');
+        }
+
+        res.json({
+            success: true,
+            message: 'User retrieved successfully.',
+            data: user.toJSON()
+        });
     } catch (error) {
         next(error);
     }
 };
-module.exports.getByID = async function (req, res, next) {
-
-    try {
-        let userId = req.params.id;
-        let user = await UsersModel.findOne({ _id: userId });
-
-        res.json({
-            success: true,
-            message: "User retrieved successfully.",
-            data: user
-        });
-    } catch (error) {
-        console.log(error);
-        next(error);
-    }
-
-}
 
 module.exports.usersList = async function (req, res, next) {
-
     try {
-        let list = await UsersModel.find({});
+        const list = await UsersModel.find({});
 
         res.json({
             success: true,
-            message: "Users list retrieved successfully.",
-            data: list
+            message: 'Users list retrieved successfully.',
+            data: list.map(user => user.toJSON())
         });
     } catch (error) {
-        console.log(error);
         next(error);
     }
-
-}
+};
 
 module.exports.processEdit = async function (req, res, next) {
-
     try {
-        let userId = req.params.id;
-        let updatedUser = UsersModel(req.body);
-        updatedUser._id = userId;
+        const userId = req.params.id;
+        const { firstname, lastname, email, password } = req.body || {};
 
-        let result = await UsersModel.updateOne({ _id: userId }, updatedUser);
-        console.log(result);
+        if (!mongoose.isValidObjectId(userId)) {
+            throw createError(400, 'Invalid user ID.');
+        }
+
+        const user = await UsersModel.findById(userId).select('+password');
+
+        if (!user) {
+            throw createError(404, 'User not found.');
+        }
+
+        if (firstname !== undefined) {
+            if (typeof firstname !== 'string' || !firstname.trim()) {
+                throw createError(400, 'Invalid first name.');
+            }
+
+            user.firstname = firstname.trim();
+        }
+
+        if (lastname !== undefined) {
+            if (typeof lastname !== 'string' || !lastname.trim()) {
+                throw createError(400, 'Invalid last name.');
+            }
+
+            user.lastname = lastname.trim();
+        }
+
+        if (email !== undefined) {
+            if (typeof email !== 'string' || !email.trim()) {
+                throw createError(400, 'Invalid email address.');
+            }
+
+            const normalizedEmail = email.trim().toLowerCase();
+            const existingUser = await UsersModel.findOne({ email: normalizedEmail, _id: { $ne: userId } });
+
+            if (existingUser) {
+                throw createError(409, 'This email is already in use.');
+            }
+
+            user.email = normalizedEmail;
+        }
+
+        if (password !== undefined && password !== '') {
+            validatePassword(password);
+            user.password = password;
+        }
+
+        const result = await user.save();
 
         res.json({
             success: true,
-            message: "User updated successfully.",
+            message: 'User updated successfully.',
+            data: result.toJSON()
         });
     } catch (error) {
-        console.log(error);
-        next(error);
+        handleUserError(error, next);
     }
-}
-
+};
 
 module.exports.processDelete = async function (req, res, next) {
-
     try {
-        let userId = req.params.id;
-        let result = await UsersModel.deleteOne({ _id: userId });
-        console.log(result);
+        const userId = req.params.id;
 
-        if (result.deletedCount > 0) {
-            res.json({
-                success: true,
-                message: "User deleted successfully."
-            });
-        }
-        else {
-
-            throw new Error('User not deleted. Are you sure it exists?')
+        if (!mongoose.isValidObjectId(userId)) {
+            throw createError(400, 'Invalid user ID.');
         }
 
+        const result = await UsersModel.findByIdAndDelete(userId);
+
+        if (!result) {
+            throw createError(404, 'User not found.');
+        }
+
+        res.json({
+            success: true,
+            message: 'User deleted successfully.',
+            data: null
+        });
     } catch (error) {
-        console.log(error);
         next(error);
     }
-
-}
+};

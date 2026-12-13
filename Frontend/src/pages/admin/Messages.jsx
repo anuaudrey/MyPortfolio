@@ -6,30 +6,25 @@
  * This is the admin messages page component that allows administrators to view and manage incoming messages. It provides functionality for unlocking the message inbox, viewing message details, marking messages as read/unread, and deleting messages. The component fetches data from the admin API and handles errors gracefully.
 
 */
-import { useState } from "react";
+
+import { useState, useEffect, useCallback } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Mail, MailOpen, Search, Trash2, RefreshCw, Inbox, Reply, X, LockKeyhole, LogOut } from "lucide-react";
+import { Mail, MailOpen, Search, Trash2, RefreshCw, Inbox, Reply, X } from "lucide-react";
 import { adminApi } from "../../services/adminApi";
+import { useAuth } from "../../context/AuthContext";
 
 function formatDate(value) {
   if (!value) {
     return "";
   }
 
-  return new Date(value).toLocaleString("en-CA", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit"
-  });
+  return new Date(value).toLocaleString("en-CA", { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 }
 
 export default function Messages() {
+  const { token, isAuthenticated } = useAuth();
   const [messages, setMessages] = useState([]);
-  const [accessKey, setAccessKey] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
@@ -47,62 +42,78 @@ export default function Messages() {
     return matchesFilter && matchesSearch;
   });
 
-  async function loadMessages() {
+  const loadMessages = useCallback(async () => {
+    if (!isAuthenticated || token !== localStorage.getItem("portfolio_token")) {
+      return;
+    }
+
     setLoading(true);
     setError("");
 
     try {
-      const result = await adminApi.getMessages(accessKey);
-      setMessages(Array.isArray(result) ? result : []);
-      setUnlocked(true);
+      const result = await adminApi.getMessages();
 
+      if (token !== localStorage.getItem("portfolio_token")) {
+        return;
+      }
+
+      setMessages(Array.isArray(result) ? result : []);
     } catch (error) {
+      if (token !== localStorage.getItem("portfolio_token")) {
+        return;
+      }
+
       setError(error.message);
 
       if (error.status === 401 || error.status === 403) {
-        setUnlocked(false);
         setMessages([]);
         setSelected(null);
         setDeleting(null);
-        setAccessKey("");
       }
-
     } finally {
-      setLoading(false);
+      if (token === localStorage.getItem("portfolio_token")) {
+        setLoading(false);
+      }
     }
-  }
+  }, [token, isAuthenticated]);
 
-  async function handleUnlock(event) {
-    event.preventDefault();
-    await loadMessages();
-  }
-
-  function handleLock() {
-    setUnlocked(false);
-    setAccessKey("");
+  useEffect(() => {
     setMessages([]);
     setSelected(null);
     setDeleting(null);
-    setError("");
     setSearch("");
     setFilter("all");
-  }
+    setError("");
+    setSaving(false);
+
+    if (isAuthenticated) {
+      loadMessages();
+    } else {
+      setLoading(false);
+    }
+  }, [loadMessages, isAuthenticated]);
 
   async function changeStatus(message, status) {
     setSaving(true);
     setError("");
 
     try {
-      const updated = await adminApi.updateMessageStatus(message.id, status, accessKey);
+      const updated = await adminApi.updateMessageStatus(message.id, status);
+
+      if (token !== localStorage.getItem("portfolio_token")) {
+        return;
+      }
 
       setMessages(previous => previous.map(item => item.id === updated.id ? updated : item));
       setSelected(previous => previous?.id === updated.id ? updated : previous);
-
     } catch (error) {
-      setError(error.message);
-
+      if (token === localStorage.getItem("portfolio_token")) {
+        setError(error.message);
+      }
     } finally {
-      setSaving(false);
+      if (token === localStorage.getItem("portfolio_token")) {
+        setSaving(false);
+      }
     }
   }
 
@@ -123,44 +134,28 @@ export default function Messages() {
     setError("");
 
     try {
-      await adminApi.deleteMessage(deleting.id, accessKey);
+      await adminApi.deleteMessage(deleting.id);
+
+      if (token !== localStorage.getItem("portfolio_token")) {
+        return;
+      }
 
       setMessages(previous => previous.filter(message => message.id !== deleting.id));
       setSelected(previous => previous?.id === deleting.id ? null : previous);
       setDeleting(null);
-
     } catch (error) {
-      setError(error.message);
-
+      if (token === localStorage.getItem("portfolio_token")) {
+        setError(error.message);
+      }
     } finally {
-      setSaving(false);
+      if (token === localStorage.getItem("portfolio_token")) {
+        setSaving(false);
+      }
     }
   }
 
-  if (!unlocked) {
-    return (
-      <div className="mx-auto max-w-md py-12">
-        <form onSubmit={handleUnlock} className="admin-card p-8">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-[#fff0f5] text-[#cf5b82]">
-            <LockKeyhole size={28} />
-          </div>
-
-          <h1 className="text-center text-2xl font-semibold">Private Messages</h1>
-          <p className="mt-2 text-center text-sm text-[#986476]">Enter your administrator access key to view your inbox.</p>
-
-          <div className="mt-6">
-            <label htmlFor="message-key" className="text-sm font-medium">Access Key</label>
-            <input id="message-key" type="password" value={accessKey} onChange={event => setAccessKey(event.target.value)} required autoComplete="off" disabled={loading} className="admin-input mt-2" placeholder="Enter your access key" />
-          </div>
-
-          {error && <p role="alert" className="mt-4 text-sm text-red-600">{error}</p>}
-
-          <button type="submit" disabled={loading || !accessKey} className="btn-pink mt-6 w-full">
-            {loading ? "Unlocking..." : "Unlock Messages"}
-          </button>
-        </form>
-      </div>
-    );
+  if (!isAuthenticated) {
+    return null;
   }
 
   return (
@@ -168,20 +163,13 @@ export default function Messages() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold">Messages</h1>
-          <p className="mt-1 text-sm text-[#986476]">Manage inquiries received through your portfolio.</p>
+          <p className="mt-1 text-sm text-[#986476]">Manage inquiries received through my portfolio.</p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={loadMessages} disabled={loading || saving} className="btn-outline flex items-center gap-2">
-            <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
-            Refresh
-          </button>
-
-          <button type="button" onClick={handleLock} disabled={loading || saving} className="btn-outline flex items-center gap-2">
-            <LogOut size={16} />
-            Lock Inbox
-          </button>
-        </div>
+        <button type="button" onClick={loadMessages} disabled={loading || saving} className="btn-outline flex items-center gap-2">
+          <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
+          Refresh
+        </button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">

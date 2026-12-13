@@ -1,23 +1,14 @@
 const express = require('express');
-const router = express.Router();
 const projectsController = require('../controllers/projects');
 const { handleProjectUpload } = require('../middlewares/upload');
+const { requireAuth } = require('../middlewares/auth');
 
-function allowProjectWrites(req, res, next) {
-    if (process.env.ENABLE_PROJECT_WRITES !== 'true') {
-        return res.status(403).json({
-            success: false,
-            message: 'Project modifications are currently disabled.'
-        });
-    }
+const router = express.Router();
 
-    next();
-}
-
-router.post('/', allowProjectWrites, handleProjectUpload, projectsController.processAdd);
-router.get('/:id', projectsController.getByID);
+router.post('/', requireAuth, handleProjectUpload, projectsController.processAdd);
 router.get('/', projectsController.projectsList);
-router.put('/:id', allowProjectWrites, handleProjectUpload, projectsController.processEdit);
-router.delete('/:id', allowProjectWrites, projectsController.processDelete);
+router.get('/:id', projectsController.getByID);
+router.put('/:id', requireAuth, handleProjectUpload, projectsController.processEdit);
+router.delete('/:id', requireAuth, projectsController.processDelete);
 
 module.exports = router;

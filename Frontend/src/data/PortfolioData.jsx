@@ -5,7 +5,9 @@
  * Description:
  * This file contains the PortfolioData context and provider, which manage the state and data fetching for the portfolio application. It provides access to profile information, projects, services, references, users, and analytics data throughout the application.
  */
+
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
+import { useAuth } from "../context/AuthContext";
 import { adminApi } from "../services/adminApi";
 import logo from "../assets/images/logo.png";
 import html from "../assets/images/html.png";
@@ -83,7 +85,7 @@ function isValidProject(project) {
   return Boolean(getRecordId(project) && typeof project.title === "string" && project.title.trim() && typeof project.description === "string" && project.description.trim());
 }
 
-export function PortfolioProvider({ children }) {
+ function PortfolioDataProvider({ children }) {
   const [profile, setProfile] = useState(emptyProfile);
   const [projects, setProjects] = useState([]);
   const [services, setServices] = useState([]);
@@ -380,6 +382,16 @@ export function PortfolioProvider({ children }) {
     <PortfolioContext.Provider value={value}>
       {children}
     </PortfolioContext.Provider>
+  );
+}
+
+export function PortfolioProvider({ children }) {
+  const { token } = useAuth();
+
+  return (
+    <PortfolioDataProvider key={token || "public"}>
+      {children}
+    </PortfolioDataProvider>
   );
 }
 
